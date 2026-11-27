@@ -38,10 +38,10 @@
             --toggle-on: #34c759;
             --toggle-off: #e9e9ea;
             --version-label-color: #1a1a1a;
-            
+
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
-            
+
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
         }
@@ -75,15 +75,15 @@
             --toggle-off: #39393d;
             --version-label-color: #f0f0f0;
         }
-        
+
         * { margin:0; padding:0; box-sizing:border-box; }
-        
-        html, body { 
-            touch-action: manipulation; 
-            -webkit-text-size-adjust: 100%; 
-            text-size-adjust: 100%; 
+
+        html, body {
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
-        
+
         body {
             background-color: var(--bg);
             background-image: var(--default-bg-image);
@@ -92,25 +92,25 @@
             background-attachment: fixed;
             font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
             display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; 
+            min-height: 100vh;
             padding: 1rem;
             padding-top: calc(var(--topbar-height) + var(--safe-top) + 1rem);
             padding-bottom: calc(1rem + var(--safe-bottom));
-            -webkit-font-smoothing: antialiased; 
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
             transition: background-color 0.6s var(--ease-smooth), color 0.6s var(--ease-smooth), background-image 0.6s var(--ease-smooth);
         }
-        
+
         @keyframes contentEnter {
             0% { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(8px); }
             100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
-        
+
         .title-wrapper { animation: contentEnter 0.8s var(--ease-smooth) 0.1s both; }
         .divider { animation: contentEnter 0.8s var(--ease-smooth) 0.2s both; }
         .button-group { animation: contentEnter 0.8s var(--ease-smooth) 0.25s both; }
         .announcement { animation: contentEnter 0.8s var(--ease-smooth) 0.35s both; }
-        
+
         .download-group .download-item { animation: contentEnter 0.8s var(--ease-smooth) both; }
         .download-item:nth-child(1) { animation-delay: 0.45s; }
         .download-item:nth-child(2) { animation-delay: 0.55s; }
@@ -130,25 +130,25 @@
         html.view-phone .container { max-width: 480px; }
         html.view-tv .container { max-width: 1920px; font-size: 1.2rem; }
 
-        .top-bar { 
-            position: fixed; top:0; left:0; right:0; 
-            height: calc(var(--topbar-height) + var(--safe-top)); 
+        .top-bar {
+            position: fixed; top:0; left:0; right:0;
+            height: calc(var(--topbar-height) + var(--safe-top));
             padding-top: var(--safe-top);
-            z-index: 1003; 
+            z-index: 1003;
             display: flex; align-items: center; justify-content: space-between;
             padding-left: 20px; padding-right: 20px;
             transition: background-color 0.4s, box-shadow 0.4s;
         }
-        
+
         .site-title { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; max-width: calc(100% - 60px); background: transparent !important; color: inherit; }
-        
+
         .hamburger-btn {
             background:transparent; border:none; cursor:pointer;
             display:flex; flex-direction:column; justify-content:center; align-items:center;
             gap:5px; width:44px; height:44px; padding:10px; border-radius:50%;
             -webkit-tap-highlight-color: transparent;
             transition: transform 0.3s var(--ease-spring);
-            -webkit-appearance: none; appearance: none; flex-shrink: 0; 
+            -webkit-appearance: none; appearance: none; flex-shrink: 0;
         }
         .hamburger-btn:active { transform: scale(0.85); }
         .hamburger-line { display:block; width:22px; height:2.5px; border-radius:4px; transition:all 0.4s var(--ease-spring); pointer-events:none; }
@@ -159,14 +159,31 @@
         .desktop-nav { display: none; align-items: center; gap: 12px; flex-shrink: 0; }
         .nav-btn {
             border: none; padding: 8px 14px; border-radius: 4px; font-size: 14px; cursor: pointer;
-            display: flex; align-items: center; gap: 6px; 
+            display: flex; align-items: center; gap: 6px;
             transition: background 0.3s, transform 0.3s var(--ease-spring);
             font-family: inherit; position: relative; overflow: hidden;
             -webkit-appearance: none; appearance: none;
         }
         .nav-btn:hover { transform: translateY(-1px); }
         .nav-btn:active { transform: scale(0.95); }
-        
+
+        /* 下拉菜单 */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none; position: absolute; right: 0; top: 100%;
+            background: var(--menu-bg); border-radius: 10px; min-width: 180px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18); border: 1px solid var(--divider);
+            padding: 6px 0; z-index: 1005; overflow: hidden;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a, .dropdown-content button {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; padding: 10px 16px; background: transparent; border: none;
+            font-size: 14px; color: var(--text); text-decoration: none; cursor: pointer;
+            font-family: inherit; text-align: left;
+        }
+        .dropdown-content a:hover, .dropdown-content button:hover { background: var(--menu-item-hover); }
+
         /* ================= 默认主题 ================= */
         body.color-default .top-bar { background-color: var(--bg) !important; border-bottom: 1px solid var(--divider) !important; }
         body.color-default .site-title { color: var(--text) !important; }
@@ -182,20 +199,238 @@
         body.color-md1 .hamburger-line { background-color: #ffffff !important; }
         body.color-md1 .nav-btn { color: #ffffff !important; background: rgba(255,255,255,0.15) !important; }
         body.color-md1 .nav-btn:hover { background: rgba(255,255,255,0.25) !important; }
-        
-        body.color-md1 .announcement, 
-        body.color-md1 .download-item { 
-            background-color: #ffffff !important; border: none !important; border-radius: 4px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important; 
+
+        body.color-md1 .announcement,
+        body.color-md1 .download-item {
+            background-color: #ffffff !important; border: none !important; border-radius: 4px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important;
         }
         body.color-md1 .download-item:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important; }
         body.color-md1 .announcement-title { color: var(--accent) !important; font-weight: 600; }
         body.color-md1 .announcement-subtitle, body.color-md1 .download-text { color: #333333 !important; }
-        
-        body.color-md1 .btn, body.color-md1 .download-btn-action { 
-            background-color: var(--accent) !important; color: #ffffff !important; border: none !important; border-radius: 4px !important; box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important; 
+
+        body.color-md1 .btn, body.color-md1 .download-btn-action {
+            background-color: var(--accent) !important; color: #ffffff !important; border: none !important; border-radius: 4px !important; box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
         }
         body.color-md1 .btn:hover, body.color-md1 .download-btn-action:hover { background-color: var(--accent-hover) !important; transform: translateY(0); box-shadow: 0 3px 6px rgba(0,0,0,0.25) !important; }
         body.color-md1 .btn:active, body.color-md1 .download-btn-action:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(0,0,0,0.2) !important; }
+
+        /* ================= 玻璃主题（透明模式） ================= */
+        html body.glass-mode .top-bar {
+            background: rgba(255,255,255,0.32) !important;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255,255,255,0.35) !important;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06) !important;
+        }
+        html[data-theme="dark"] body.glass-mode .top-bar {
+            background: rgba(18,18,18,0.55) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        }
+        html body.glass-mode .site-title { color: var(--text) !important; }
+        html body.glass-mode .hamburger-line { background-color: var(--text) !important; }
+        html body.glass-mode .nav-btn { color: var(--text) !important; background: rgba(255,255,255,0.25) !important; }
+        html body.glass-mode .nav-btn:hover { background: rgba(255,255,255,0.4) !important; }
+        html[data-theme="dark"] body.glass-mode .nav-btn { color: #fff !important; background: rgba(255,255,255,0.1) !important; }
+        html[data-theme="dark"] body.glass-mode .nav-btn:hover { background: rgba(255,255,255,0.18) !important; }
+
+        html body.glass-mode .announcement,
+        html body.glass-mode .download-item,
+        html body.glass-mode .sidebar-menu,
+        html body.glass-mode .settings-modal,
+        html body.glass-mode .about-modal,
+        html body.glass-mode .game-modal,
+        html body.glass-mode .calc-modal,
+        html body.glass-mode .dialpad-modal,
+        html body.glass-mode .easter-egg-modal,
+        html body.glass-mode .dropdown-content {
+            background: rgba(255,255,255,0.42) !important;
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.5) !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.10) !important;
+        }
+        html[data-theme="dark"] body.glass-mode .announcement,
+        html[data-theme="dark"] body.glass-mode .download-item,
+        html[data-theme="dark"] body.glass-mode .sidebar-menu,
+        html[data-theme="dark"] body.glass-mode .settings-modal,
+        html[data-theme="dark"] body.glass-mode .about-modal,
+        html[data-theme="dark"] body.glass-mode .game-modal,
+        html[data-theme="dark"] body.glass-mode .calc-modal,
+        html[data-theme="dark"] body.glass-mode .dialpad-modal,
+        html[data-theme="dark"] body.glass-mode .easter-egg-modal,
+        html[data-theme="dark"] body.glass-mode .dropdown-content {
+            background: rgba(30,30,30,0.55) !important;
+            border: 1px solid rgba(255,255,255,0.10) !important;
+        }
+        html body.glass-mode .game-header,
+        html body.glass-mode .settings-nav,
+        html body.glass-mode .settings-content,
+        html body.glass-mode .game-content {
+            background: transparent !important;
+            border-color: rgba(255,255,255,0.15) !important;
+        }
+        html body.glass-mode .announcement-title { color: var(--text) !important; }
+        html body.glass-mode .announcement-subtitle,
+        html body.glass-mode .download-text { color: var(--text-secondary) !important; }
+        html body.glass-mode .menu-item:hover { background: rgba(255,255,255,0.25) !important; }
+        html[data-theme="dark"] body.glass-mode .menu-item:hover { background: rgba(255,255,255,0.08) !important; }
+
+        /* ================= 拟物化主题 ================= */
+        html body.retro-mode .announcement,
+        html body.retro-mode .download-item {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%) !important;
+            border: 1px solid #c0c0c0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 0 #ffffff inset, 0 4px 10px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.08) !important;
+        }
+        html[data-theme="dark"] body.retro-mode .announcement,
+        html[data-theme="dark"] body.retro-mode .download-item {
+            background: linear-gradient(180deg, #3a3a3a 0%, #242424 100%) !important;
+            border: 1px solid #0f0f0f !important;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 4px 10px rgba(0,0,0,0.5) !important;
+        }
+        html body.retro-mode .announcement-title { color: var(--text) !important; }
+        html body.retro-mode .announcement-subtitle { color: var(--text-secondary) !important; }
+        html body.retro-mode .download-text { color: var(--download-btn-text) !important; }
+
+        html body.retro-mode .top-bar {
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(0,0,0,0.06) 100%) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.2) !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12) !important;
+        }
+        html body.retro-mode .site-title { color: var(--text) !important; }
+        html body.retro-mode .hamburger-line { background-color: var(--text) !important; }
+        html body.retro-mode .nav-btn {
+            color: var(--text) !important;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(220,220,220,0.9) 100%) !important;
+            border: 1px solid rgba(0,0,0,0.15) !important;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 4px rgba(0,0,0,0.1) !important;
+        }
+        html[data-theme="dark"] body.retro-mode .nav-btn {
+            color: #fff !important;
+            background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%) !important;
+            border: 1px solid #000 !important;
+        }
+
+        html body.retro-mode .btn,
+        html body.retro-mode .download-btn-action {
+            background: linear-gradient(180deg, var(--btn-primary) 0%, var(--btn-primary-hover) 100%) !important;
+            border: 1px solid rgba(0,0,0,0.25) !important;
+            border-radius: 10px !important;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.35) inset, 0 3px 6px rgba(0,0,0,0.18) !important;
+        }
+        html body.retro-mode .btn:active,
+        html body.retro-mode .download-btn-action:active {
+            box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 1px 2px rgba(0,0,0,0.2) !important;
+            transform: translateY(1px) !important;
+        }
+
+        html body.retro-mode .settings-modal,
+        html body.retro-mode .about-modal,
+        html body.retro-mode .game-modal,
+        html body.retro-mode .calc-modal,
+        html body.retro-mode .dialpad-modal,
+        html body.retro-mode .easter-egg-modal,
+        html body.retro-mode .sidebar-menu {
+            border: 1px solid rgba(0,0,0,0.25) !important;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 12px 32px rgba(0,0,0,0.22) !important;
+        }
+
+        /* ================= 液态玻璃主题 ================= */
+        html body.liquid-glass-mode .top-bar {
+            background: rgba(255,255,255,0.28) !important;
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border-bottom: 1px solid rgba(255,255,255,0.45) !important;
+        }
+        html[data-theme="dark"] body.liquid-glass-mode .top-bar {
+            background: rgba(18,18,18,0.5) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+        }
+        html body.liquid-glass-mode .site-title { color: var(--text) !important; }
+        html body.liquid-glass-mode .hamburger-line { background-color: var(--text) !important; }
+        html body.liquid-glass-mode .nav-btn { color: var(--text) !important; background: rgba(255,255,255,0.22) !important; border: 1px solid rgba(255,255,255,0.5) !important; }
+        html[data-theme="dark"] body.liquid-glass-mode .nav-btn { color: #fff !important; background: rgba(255,255,255,0.1) !important; border: 1px solid rgba(255,255,255,0.15) !important; }
+
+        html body.liquid-glass-mode .announcement,
+        html body.liquid-glass-mode .download-item,
+        html body.liquid-glass-mode .sidebar-menu,
+        html body.liquid-glass-mode .settings-modal,
+        html body.liquid-glass-mode .about-modal,
+        html body.liquid-glass-mode .game-modal,
+        html body.liquid-glass-mode .calc-modal,
+        html body.liquid-glass-mode .dialpad-modal,
+        html body.liquid-glass-mode .easter-egg-modal,
+        html body.liquid-glass-mode .dropdown-content {
+            position: relative;
+            background: rgba(255,255,255,0.22) !important;
+            backdrop-filter: blur(40px) saturate(220%);
+            -webkit-backdrop-filter: blur(40px) saturate(220%);
+            border: 1px solid rgba(255,255,255,0.55) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12),
+                        inset 0 1px 0 rgba(255,255,255,0.7),
+                        inset 0 -1px 0 rgba(255,255,255,0.2) !important;
+        }
+        html[data-theme="dark"] body.liquid-glass-mode .announcement,
+        html[data-theme="dark"] body.liquid-glass-mode .download-item,
+        html[data-theme="dark"] body.liquid-glass-mode .sidebar-menu,
+        html[data-theme="dark"] body.liquid-glass-mode .settings-modal,
+        html[data-theme="dark"] body.liquid-glass-mode .about-modal,
+        html[data-theme="dark"] body.liquid-glass-mode .game-modal,
+        html[data-theme="dark"] body.liquid-glass-mode .calc-modal,
+        html[data-theme="dark"] body.liquid-glass-mode .dialpad-modal,
+        html[data-theme="dark"] body.liquid-glass-mode .easter-egg-modal,
+        html[data-theme="dark"] body.liquid-glass-mode .dropdown-content {
+            background: rgba(28,28,28,0.45) !important;
+            border: 1px solid rgba(255,255,255,0.14) !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4),
+                        inset 0 1px 0 rgba(255,255,255,0.12) !important;
+        }
+        html body.liquid-glass-mode .announcement { overflow: hidden; }
+        html body.liquid-glass-mode .announcement::before,
+        html body.liquid-glass-mode .download-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg,
+                rgba(255,255,255,0.35) 0%,
+                rgba(255,255,255,0.0) 38%,
+                rgba(255,255,255,0.0) 62%,
+                rgba(255,255,255,0.16) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        html body.liquid-glass-mode .download-text,
+        html body.liquid-glass-mode .download-btn-action,
+        html body.liquid-glass-mode .announcement-title,
+        html body.liquid-glass-mode .announcement-subtitle {
+            position: relative;
+            z-index: 1;
+        }
+        html body.liquid-glass-mode .announcement-title { color: var(--text) !important; }
+        html body.liquid-glass-mode .announcement-subtitle { color: var(--text-secondary) !important; }
+        html body.liquid-glass-mode .download-text { color: var(--download-btn-text) !important; }
+        html body.liquid-glass-mode .download-item:hover {
+            transform: translateY(-3px) scale(1.01) !important;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.16),
+                        inset 0 1px 0 rgba(255,255,255,0.7) !important;
+        }
+        html body.liquid-glass-mode .menu-item:hover { background: rgba(255,255,255,0.2) !important; }
+        html[data-theme="dark"] body.liquid-glass-mode .menu-item:hover { background: rgba(255,255,255,0.08) !important; }
+
+        /* ================= 彩虹壁纸 ================= */
+        body.bg-rainbow {
+            background-image: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000) !important;
+            background-size: 400% 400% !important;
+            background-attachment: fixed !important;
+            animation: rainbowMove 12s linear infinite !important;
+        }
+        @keyframes rainbowMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 400% 50%; }
+        }
 
         /* ================= Ore UI 专属风格 ================= */
         body.ore-ui-mode {
@@ -205,48 +440,48 @@
         body.ore-ui-mode .site-title { color: #ffffff !important; font-weight: bold; letter-spacing: 1px; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .hamburger-line { background-color: #ffffff !important; }
         body.ore-ui-mode .nav-btn { color: #ffffff !important; background: #48494a !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: inset 1px 1px 0 #5f6062, inset -1px -1px 0 #212121; }
-        
+
         body.ore-ui-mode .sidebar-menu { background-color: #313131 !important; border-left: 2px solid #000 !important; color: #fff !important; }
         body.ore-ui-mode .sidebar-header { color: #fff !important; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .menu-item { color: #fff !important; border-bottom: 1px solid #5a5a5a !important; }
         body.ore-ui-mode .menu-item:hover { background-color: #5f6062 !important; }
         body.ore-ui-mode .menu-divider { background-color: #000 !important; }
-        
+
         body.ore-ui-mode h1, body.ore-ui-mode .download-text { color: #fff !important; text-shadow: 1px 1px 0 #000; }
-        body.ore-ui-mode .download-item, 
-        body.ore-ui-mode .announcement { 
-            background-color: #313131 !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #000 !important; 
+        body.ore-ui-mode .download-item,
+        body.ore-ui-mode .announcement {
+            background-color: #313131 !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #000 !important;
         }
         body.ore-ui-mode .download-item:hover { border-color: #5a5a5a !important; }
         body.ore-ui-mode .announcement-title { color: #4caf50 !important; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .announcement-subtitle { color: #aaaaaa !important; }
-        
-        body.ore-ui-mode .btn, 
-        body.ore-ui-mode .download-btn-action { 
-            background-color: #48494a !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important; 
+
+        body.ore-ui-mode .btn,
+        body.ore-ui-mode .download-btn-action {
+            background-color: #48494a !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important;
         }
-        body.ore-ui-mode .btn:hover, 
+        body.ore-ui-mode .btn:hover,
         body.ore-ui-mode .download-btn-action:hover { background-color: #5f6062 !important; transform: none; }
-        body.ore-ui-mode .btn:active, 
+        body.ore-ui-mode .btn:active,
         body.ore-ui-mode .download-btn-action:active { background-color: #212121 !important; box-shadow: inset 2px 2px 0 #000, inset -2px -2px 0 #5f6062 !important; }
 
-        /* 通用游戏弹窗和面板的 Ore UI 适配 */
-        body.ore-ui-mode .game-modal, 
-        body.ore-ui-mode .settings-modal, 
-        body.ore-ui-mode .about-modal, 
-        body.ore-ui-mode .calc-modal, 
-        body.ore-ui-mode .dialpad-modal, 
-        body.ore-ui-mode .easter-egg-modal { 
-            background-color: #1e1e1f !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: inset 0 0 0 2px #5a5a5a, 0 10px 30px rgba(0,0,0,0.8) !important; color: #fff !important; 
+        body.ore-ui-mode .game-modal,
+        body.ore-ui-mode .settings-modal,
+        body.ore-ui-mode .about-modal,
+        body.ore-ui-mode .calc-modal,
+        body.ore-ui-mode .dialpad-modal,
+        body.ore-ui-mode .easter-egg-modal,
+        body.ore-ui-mode .dropdown-content {
+            background-color: #1e1e1f !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: inset 0 0 0 2px #5a5a5a, 0 10px 30px rgba(0,0,0,0.8) !important; color: #fff !important;
         }
-        body.ore-ui-mode .game-header, 
+        body.ore-ui-mode .game-header,
         body.ore-ui-mode .settings-nav { background-color: #000 !important; border-bottom: 2px solid #000 !important; height: 60px; }
-        body.ore-ui-mode .game-title, 
+        body.ore-ui-mode .game-title,
         body.ore-ui-mode .settings-nav-title { color: #fff !important; font-size: 20px; font-weight: bold; text-shadow: 2px 2px 0 #000; letter-spacing: 1px; }
-        body.ore-ui-mode .game-content, 
+        body.ore-ui-mode .game-content,
         body.ore-ui-mode .settings-content { background-color: #313131 !important; padding-top: 10px; }
-        body.ore-ui-mode .game-close-btn, 
-        body.ore-ui-mode .settings-close-btn, 
+        body.ore-ui-mode .game-close-btn,
+        body.ore-ui-mode .settings-close-btn,
         body.ore-ui-mode .mobile-btn { background-color: #48494a !important; border: 2px solid #000 !important; color: #fff !important; border-radius: 0 !important; font-size: 18px; font-weight: bold; text-shadow: 1px 1px 0 #000; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important; }
         body.ore-ui-mode .settings-header-title { color: #fff !important; border-bottom: 2px solid #000 !important; padding-bottom: 10px; font-size: 22px; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .setting-row { border-bottom: 1px solid #000 !important; padding: 16px 0; }
@@ -302,35 +537,35 @@
         .fx-container { position: fixed; top:0; left:0; right:0; bottom:0; pointer-events: none; z-index: 1; overflow: hidden; transition: opacity 0.8s var(--ease-smooth); }
         .particle { position: fixed; top: -30px; user-select: none; animation: fall linear forwards; }
         @keyframes fall { 0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(105vh) translateX(var(--sway)) rotate(720deg); opacity: 0; } }
-        
+
         .fireworks-container { position: fixed; top:0; left:0; right:0; bottom:0; pointer-events: none; z-index: 999; overflow: hidden; transition: opacity 0.8s var(--ease-smooth); }
         .firework-particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, -50%); animation: explode 1.4s var(--ease-smooth) forwards; }
         @keyframes explode { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; box-shadow: 0 0 12px currentColor; } 70% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; box-shadow: none; } }
 
         /* 弹窗系统通用 */
         .settings-overlay, .about-overlay, .easter-egg-overlay, .calc-overlay, .dialpad-overlay, .more-overlay, .game-overlay {
-            display: flex; position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
-            background-color: var(--modal-overlay); z-index: 2100; 
-            justify-content: center; align-items: center; padding: 1rem; 
+            display: flex; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--modal-overlay); z-index: 2100;
+            justify-content: center; align-items: center; padding: 1rem;
             opacity: 0; visibility: hidden; pointer-events: none;
             transition: opacity 0.4s var(--ease-smooth), visibility 0.4s var(--ease-smooth);
         }
-        .settings-overlay.visible, .about-overlay.visible, .easter-egg-overlay.visible, .calc-overlay.visible, .dialpad-overlay.visible, .more-overlay.visible, .game-overlay.visible { 
-            opacity: 1; visibility: visible; pointer-events: auto; 
+        .settings-overlay.visible, .about-overlay.visible, .easter-egg-overlay.visible, .calc-overlay.visible, .dialpad-overlay.visible, .more-overlay.visible, .game-overlay.visible {
+            opacity: 1; visibility: visible; pointer-events: auto;
         }
 
         .settings-modal, .about-modal, .easter-egg-modal, .calc-modal, .dialpad-modal, .more-modal, .game-modal {
-            background-color:var(--modal-bg); border-radius:24px; 
-            box-shadow:0 24px 64px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.1); 
-            border:1px solid var(--divider); 
-            display: flex; flex-direction: column; position: relative; 
+            background-color:var(--modal-bg); border-radius:24px;
+            box-shadow:0 24px 64px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.1);
+            border:1px solid var(--divider);
+            display: flex; flex-direction: column; position: relative;
             overflow: hidden; width: 100%; max-height: 85vh;
             opacity: 0; transform: scale(0.85) translateY(30px);
             transition: all 0.5s var(--ease-spring);
         }
         .settings-overlay.visible .settings-modal, .about-overlay.visible .about-modal, .easter-egg-overlay.visible .easter-egg-modal,
-        .calc-overlay.visible .calc-modal, .dialpad-overlay.visible .dialpad-modal, .more-overlay.visible .more-modal, .game-overlay.visible .game-modal { 
-            opacity: 1; transform: scale(1) translateY(0); 
+        .calc-overlay.visible .calc-modal, .dialpad-overlay.visible .dialpad-modal, .more-overlay.visible .more-modal, .game-overlay.visible .game-modal {
+            opacity: 1; transform: scale(1) translateY(0);
         }
 
         /* 游戏专属样式 */
@@ -414,10 +649,10 @@
 <body>
     <audio id="mcMusic" loop preload="auto"></audio>
     <audio id="fireworksAudio" src="https://mc-ojang.github.io/fireworks.mp3" loop preload="auto"></audio>
-    
+
     <div class="fx-container" id="leavesContainer"></div>
     <div class="fireworks-container" id="fireworksContainer"></div>
-    
+
     <header class="top-bar">
         <div class="site-title" data-i18n="siteTitle">一架国泰航空A330官方网站</div>
         <nav class="desktop-nav">
@@ -477,7 +712,7 @@
             </div>
             <div class="settings-content">
                 <div class="settings-header-title" data-i18n="settings">设置</div>
-                
+
                 <div class="setting-row">
                     <span class="setting-label" data-i18n="language">语言</span>
                     <select id="selectLang" class="retro-select">
@@ -681,7 +916,10 @@
             <div class="game-content">
                 <canvas id="mcCanvas" class="game-canvas" width="320" height="320" style="cursor: crosshair; max-height: 40vh;"></canvas>
                 <div class="game-hint" style="margin-top: 15px;">
-                    左键/单指点击挖掘，右键/双指点击放置方块
+                    电脑端：左键挖掘 / 右键放置；移动端请先切换下方模式再点击
+                </div>
+                <div class="mobile-controls" style="margin-top: 10px;">
+                    <button class="mobile-btn" id="mcModeBtn">当前模式：挖掘</button>
                 </div>
             </div>
         </div>
@@ -719,7 +957,7 @@
                 <a href="https://share.feijipan.com/s/Wy8brXh9" target="_blank" rel="noopener noreferrer" class="download-btn-action" data-i18n="download">下载</a>
             </div>
             <div class="download-item">
-                <span class="download-text" data-i18n="ojangDownload">ojang pe 5.1.0</span>
+                <span class="download-text" data-i18n="ojDownload">ojang pe 5.1.0</span>
                 <a href="https://share.feijipan.com/s/Pw8OwB3N" target="_blank" rel="noopener noreferrer" class="download-btn-action" data-i18n="download">下载</a>
             </div>
         </div>
@@ -732,6 +970,17 @@
 
             const $ = id => document.getElementById(id);
             const htmlElement = document.documentElement;
+
+            /* ---------- localStorage 安全封装 ---------- */
+            function safeGet(key, fallback) {
+                try {
+                    const v = localStorage.getItem(key);
+                    return v === null ? fallback : v;
+                } catch (e) { return fallback; }
+            }
+            function safeSet(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) { /* 忽略 */ }
+            }
 
             function createRipple(e) {
                 const target = e.currentTarget;
@@ -758,7 +1007,7 @@
                 setTimeout(() => ripple.remove(), 600);
             }
             function bindRipples() {
-                document.querySelectorAll('.btn, .download-item, .download-btn-action, .nav-btn, .menu-item, .settings-nav-item, .calc-key, .dial-key, .dial-action, .wallpaper-btn, .game-close-btn, .mobile-btn').forEach(el => {
+                document.querySelectorAll('.btn, .download-item, .download-btn-action, .nav-btn, .menu-item, .settings-nav-item, .calc-key, .dial-key, .dial-action, .wallpaper-btn, .game-close-btn, .mobile-btn, .dropdown-content a, .dropdown-content button').forEach(el => {
                     if (el.dataset.rippleBound === 'true') return;
                     el.dataset.rippleBound = 'true';
                     el.addEventListener('mousedown', createRipple);
@@ -766,16 +1015,16 @@
                 });
             }
 
-            let currentTheme = localStorage.getItem('theme') || 'light';
-            let currentLang = localStorage.getItem('lang') || 'zh-CN';
-            let viewMode = localStorage.getItem('viewMode') || 'auto';
-            let themeMode = localStorage.getItem('themeMode') || 'default';
-            let colorTheme = localStorage.getItem('colorTheme') || 'default';
-            let accentColor = localStorage.getItem('accentColor') || 'blue';
-            let customHex = localStorage.getItem('customHex') || '#ff007f';
-            let wallpaperChoice = localStorage.getItem('wallpaperChoice') || 'default';
-            let fxMode = localStorage.getItem('fxMode') || 'leaves';
-            let rtlEnabled = localStorage.getItem('rtlMode') === 'enabled';
+            let currentTheme = safeGet('theme', 'light');
+            let currentLang = safeGet('lang', 'zh-CN');
+            let viewMode = safeGet('viewMode', 'auto');
+            let themeMode = safeGet('themeMode', 'default');
+            let colorTheme = safeGet('colorTheme', 'default');
+            let accentColor = safeGet('accentColor', 'blue');
+            let customHex = safeGet('customHex', '#ff007f');
+            let wallpaperChoice = safeGet('wallpaperChoice', 'default');
+            let fxMode = safeGet('fxMode', 'leaves');
+            let rtlEnabled = safeGet('rtlMode', 'disabled') === 'enabled';
             let versionClickCount = 0;
 
             const translations = {
@@ -873,17 +1122,14 @@
             }
 
             function applyColors() {
-                // 核心逻辑：清除行内样式
                 htmlElement.style.removeProperty('--accent');
                 htmlElement.style.removeProperty('--accent-hover');
                 htmlElement.style.removeProperty('--accent-transparent');
                 htmlElement.style.removeProperty('--btn-primary');
                 htmlElement.style.removeProperty('--btn-primary-hover');
 
-                // 如果是 Ore UI，不应用颜色，CSS 中有专门的 Ore UI 颜色
                 if (themeMode === 'ore-ui') return;
 
-                // 其他模式应用自定义颜色
                 const color = accentColors[accentColor] || accentColors.blue;
                 htmlElement.style.setProperty('--accent', color.main);
                 htmlElement.style.setProperty('--accent-hover', color.hover);
@@ -896,10 +1142,10 @@
                 const container = $('leavesContainer');
                 const fwContainer = $('fireworksContainer');
                 if (!container || !fwContainer) return;
-                
+
                 container.style.opacity = '0';
                 fwContainer.style.opacity = '0';
-                
+
                 setTimeout(() => {
                     if (container) container.innerHTML = '';
                     particleTimeouts.forEach(clearTimeout);
@@ -919,12 +1165,11 @@
                         fwContainer.style.opacity = '1';
                     } else {
                         $('selectAccentColor').disabled = false;
-                        const savedColor = localStorage.getItem('accentColor') || 'blue';
+                        const savedColor = safeGet('accentColor', 'blue');
                         $('selectAccentColor').value = savedColor;
                         accentColor = savedColor;
                     }
-                    
-                    // 在特效更新后调用颜色应用
+
                     applyColors();
 
                     if (fxMode === 'leaves' || fxMode === 'snow') {
@@ -974,6 +1219,20 @@
                 return `rgba(${r}, ${g}, ${b}, ${alpha})`;
             }
 
+            /* ---------- 视图模式：真正实现"自动" ---------- */
+            function resolveViewMode() {
+                if (viewMode !== 'auto') return viewMode;
+                const w = window.innerWidth;
+                if (w >= 1600) return 'tv';
+                if (w >= 1024) return 'desktop';
+                if (w >= 768) return 'tablet';
+                return 'phone';
+            }
+            function applyViewModeClass() {
+                htmlElement.classList.remove('view-auto', 'view-desktop', 'view-tablet', 'view-phone', 'view-tv');
+                htmlElement.classList.add('view-' + resolveViewMode());
+            }
+
             function applySettings() {
                 document.body.classList.remove('retro-mode', 'liquid-glass-mode', 'ore-ui-mode', 'glass-mode', 'bg-rainbow');
                 if (themeMode === 'retro') document.body.classList.add('retro-mode');
@@ -986,8 +1245,7 @@
 
                 htmlElement.setAttribute('data-theme', currentTheme);
 
-                htmlElement.classList.remove('view-auto', 'view-desktop', 'view-tablet', 'view-phone', 'view-tv');
-                htmlElement.classList.add('view-' + viewMode);
+                applyViewModeClass();
 
                 if (rtlEnabled) htmlElement.setAttribute('dir', 'rtl');
                 else htmlElement.removeAttribute('dir');
@@ -995,8 +1253,8 @@
                 if (themeMode !== 'ore-ui') {
                     if (wallpaperChoice === 'rainbow') {
                         document.body.classList.add('bg-rainbow');
-                        document.body.style.backgroundImage = 'none';
-                        document.body.style.backgroundColor = '#000';
+                        document.body.style.backgroundImage = '';
+                        document.body.style.backgroundColor = '';
                     } else {
                         const url = wallpaperURLs[wallpaperChoice] || '';
                         if (wallpaperChoice === 'white') {
@@ -1035,16 +1293,16 @@
                 $('selectWallpaper').value = wallpaperChoice;
                 $('selectFxMode').value = fxMode;
                 $('customColorInput').value = customHex;
-                
+
                 document.querySelectorAll('[data-switch="themeDark"]').forEach(sw => sw.classList.toggle('on', currentTheme === 'dark'));
                 document.querySelectorAll('[data-switch="rtlMode"]').forEach(sw => sw.classList.toggle('on', rtlEnabled));
 
                 applyTranslations(currentLang);
-                updateFx(); // 在 updateFx 中调用了 applyColors
+                updateFx();
             }
 
             function updateSetting(key, val) {
-                localStorage.setItem(key, val);
+                safeSet(key, val);
                 if (key === 'lang') currentLang = val;
                 else if (key === 'viewMode') viewMode = val;
                 else if (key === 'themeMode') themeMode = val;
@@ -1068,7 +1326,7 @@
 
             $('customColorInput').addEventListener('input', (e) => {
                 customHex = e.target.value;
-                localStorage.setItem('customHex', customHex);
+                safeSet('customHex', customHex);
                 accentColors.custom = { main: customHex, hover: customHex, transparent: hexToRgba(customHex, 0.65) };
                 if (accentColor === 'custom') updateSetting('accentColor', 'custom');
             });
@@ -1078,6 +1336,14 @@
             });
             document.querySelectorAll('[data-switch="rtlMode"]').forEach(sw => {
                 sw.addEventListener('click', () => updateSetting('rtlMode', rtlEnabled ? 'disabled' : 'enabled'));
+            });
+
+            /* ---------- 自动模式下窗口尺寸变化时重新解析视图 ---------- */
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                if (viewMode !== 'auto') return;
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(applyViewModeClass, 120);
             });
 
             const sidebar = $('sidebarMenu'), overlay = $('menuOverlay'), hbBtn = $('hamburgerBtn'), sidebarCloseBtn = $('sidebarCloseBtn');
@@ -1123,6 +1389,7 @@
             $('easterEggClose').addEventListener('click', () => easterEggOverlay.classList.remove('visible'));
             easterEggOverlay.addEventListener('click', e => { if(e.target === easterEggOverlay) easterEggOverlay.classList.remove('visible'); });
 
+            /* ---------- 计算器 ---------- */
             let calcFirstOperand = null, calcOperator = null, calcShouldResetDisplay = false;
             const calcDisplay = $('calcDisplay');
             function calcInput(value) {
@@ -1158,7 +1425,7 @@
                 else { calcDisplay.textContent = '0'; calcShouldResetDisplay = false; }
             }
             function calcPercent() { calcDisplay.textContent = String(parseFloat(calcDisplay.textContent) / 100); }
-            
+
             document.querySelectorAll('.calc-key').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const value = btn.getAttribute('data-value');
@@ -1179,6 +1446,7 @@
                 });
             });
 
+            /* ---------- 拨号盘 ---------- */
             let dialValue = '';
             const dialpadDisplay = $('dialpadDisplay');
             const dialpadGrid = $('dialpadGrid');
@@ -1192,6 +1460,7 @@
                 dialpadGrid.appendChild(btn);
             });
             $('dialDelete').addEventListener('click', () => { dialValue = dialValue.slice(0,-1); dialpadDisplay.textContent = dialValue; });
+            bindRipples();
 
             // ==========================================
             // 游戏逻辑区域
@@ -1202,7 +1471,7 @@
             const tetrisCanvas = $('tetrisCanvas');
             const tetrisCtx = tetrisCanvas.getContext('2d');
             const COLS = 12, ROWS = 24, BLOCK_SIZE = 20;
-            
+
             const TETROMINOS = {
                 'I': [[1,1,1,1]],
                 'J': [[1,0,0],[1,1,1]],
@@ -1222,32 +1491,32 @@
             let tetrisScore = 0;
 
             function createBoard() {
+                board = [];
                 for (let y = 0; y < ROWS; y++) {
-                    board[y] = [];
-                    for (let x = 0; x < COLS; x++) {
-                        board[y][x] = 0;
-                    }
+                    board[y] = new Array(COLS).fill(0);
                 }
             }
 
             function newPiece() {
                 const pieces = 'IJLOSTZ';
                 const type = pieces[Math.floor(Math.random() * pieces.length)];
+                const shape = TETROMINOS[type].map(r => r.slice());
                 currentPiece = {
                     type: type,
-                    shape: TETROMINOS[type],
-                    x: Math.floor(COLS / 2) - Math.floor(TETROMINOS[type][0].length / 2),
+                    shape: shape,
+                    x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2),
                     y: 0
                 };
             }
 
             function collide() {
+                if (!currentPiece) return true;
                 const m = currentPiece.shape;
                 for (let y = 0; y < m.length; y++) {
                     for (let x = 0; x < m[y].length; x++) {
                         if (m[y][x] !== 0) {
-                            let boardX = currentPiece.x + x;
-                            let boardY = currentPiece.y + y;
+                            const boardX = currentPiece.x + x;
+                            const boardY = currentPiece.y + y;
                             if (boardX < 0 || boardX >= COLS || boardY >= ROWS || (boardY >= 0 && board[boardY][boardX] !== 0)) {
                                 return true;
                             }
@@ -1258,23 +1527,30 @@
             }
 
             function merge() {
+                if (!currentPiece) return;
                 const m = currentPiece.shape;
                 for (let y = 0; y < m.length; y++) {
                     for (let x = 0; x < m[y].length; x++) {
                         if (m[y][x] !== 0) {
-                            board[currentPiece.y + y][currentPiece.x + x] = currentPiece.type;
+                            const by = currentPiece.y + y;
+                            const bx = currentPiece.x + x;
+                            if (by >= 0 && by < ROWS && bx >= 0 && bx < COLS) {
+                                board[by][bx] = currentPiece.type;
+                            }
                         }
                     }
                 }
             }
 
+            /* 修复：支持任意矩形矩阵的顺时针 90° 旋转 */
             function rotate(matrix) {
-                const N = matrix.length;
+                const rows = matrix.length;
+                const cols = matrix[0].length;
                 const result = [];
-                for (let y = 0; y < N; y++) {
-                    result[y] = [];
-                    for (let x = 0; x < N; x++) {
-                        result[y][x] = matrix[N - 1 - x][y];
+                for (let x = 0; x < cols; x++) {
+                    result[x] = [];
+                    for (let y = 0; y < rows; y++) {
+                        result[x][y] = matrix[rows - 1 - y][x];
                     }
                 }
                 return result;
@@ -1282,15 +1558,16 @@
 
             function playerRotate() {
                 if (!currentPiece) return;
-                const pos = currentPiece.x;
-                let offset = 1;
+                const origShape = currentPiece.shape.map(r => r.slice());
+                const origX = currentPiece.x;
                 currentPiece.shape = rotate(currentPiece.shape);
+                let offset = 1;
                 while (collide()) {
                     currentPiece.x += offset;
                     offset = -(offset + (offset > 0 ? 1 : -1));
-                    if (offset > currentPiece.shape[0].length) {
-                        currentPiece.shape = rotate(rotate(rotate(currentPiece.shape)));
-                        currentPiece.x = pos;
+                    if (Math.abs(offset) > 4) {
+                        currentPiece.shape = origShape;
+                        currentPiece.x = origX;
                         return;
                     }
                 }
@@ -1315,42 +1592,39 @@
                 }
             }
 
+            /* 修复：先清行 → 生成新方块 → 再判断 Game Over，避免卡死 */
             function resetPiece() {
-                newPiece();
-                if (collide()) {
-                    // Game Over
-                    createBoard();
-                    tetrisScore = 0;
-                    $('tetrisScore').textContent = tetrisScore;
-                }
-                // Clear lines
                 let rowCount = 1;
                 for (let y = ROWS - 1; y >= 0; y--) {
                     let isFull = true;
                     for (let x = 0; x < COLS; x++) {
-                        if (board[y][x] === 0) {
-                            isFull = false;
-                            break;
-                        }
+                        if (board[y][x] === 0) { isFull = false; break; }
                     }
                     if (isFull) {
-                        for (let yy = y; yy > 0; yy--) {
-                            board[yy] = board[yy - 1].slice();
-                        }
-                        board[0] = new Array(COLS).fill(0);
-                        y++;
+                        board.splice(y, 1);
+                        board.unshift(new Array(COLS).fill(0));
                         tetrisScore += 100 * rowCount;
                         rowCount *= 2;
+                        y++; // 重新检查当前行
                     }
                 }
                 $('tetrisScore').textContent = tetrisScore;
+
+                newPiece();
+
+                if (collide()) {
+                    // Game Over
+                    createBoard();
+                    tetrisScore = 0;
+                    $('tetrisScore').textContent = 0;
+                    newPiece(); // 重置后再生成一次，防止卡死
+                }
             }
 
             function drawTetris() {
                 tetrisCtx.fillStyle = '#000';
                 tetrisCtx.fillRect(0, 0, tetrisCanvas.width, tetrisCanvas.height);
 
-                // Draw board
                 for (let y = 0; y < ROWS; y++) {
                     for (let x = 0; x < COLS; x++) {
                         if (board[y][x] !== 0) {
@@ -1362,7 +1636,6 @@
                     }
                 }
 
-                // Draw piece
                 if (currentPiece) {
                     const m = currentPiece.shape;
                     for (let y = 0; y < m.length; y++) {
@@ -1408,11 +1681,20 @@
 
             document.addEventListener('keydown', (e) => {
                 if (!$('tetrisOverlay').classList.contains('visible')) return;
+                const tag = (e.target && e.target.tagName) || '';
+                if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
                 if (e.key === 'ArrowLeft') playerMove(-1);
-                if (e.key === 'ArrowRight') playerMove(1);
-                if (e.key === 'ArrowDown') playerDrop();
-                if (e.key === 'ArrowUp') playerRotate();
-                if (e.key === ' ') { while(!collide()) { currentPiece.y++; } currentPiece.y--; playerDrop(); }
+                else if (e.key === 'ArrowRight') playerMove(1);
+                else if (e.key === 'ArrowDown') playerDrop();
+                else if (e.key === 'ArrowUp') playerRotate();
+                else if (e.key === ' ') {
+                    e.preventDefault();
+                    if (currentPiece) {
+                        while (!collide()) { currentPiece.y++; }
+                        currentPiece.y--;
+                        playerDrop();
+                    }
+                }
             });
 
             $('btnLeft').addEventListener('click', () => playerMove(-1));
@@ -1433,13 +1715,20 @@
             const MC_COLS = 16, MC_ROWS = 16, MC_BLOCK = 20;
             let mcWorld = [];
             const BLOCK_TYPES = {
-                0: null, // 空气
-                1: '#5c4033', // 泥土
-                2: '#228B22', // 草地
-                3: '#808080', // 石头
-                4: '#00bfff'  // 水
+                0: null,
+                1: '#5c4033',
+                2: '#228B22',
+                3: '#808080',
+                4: '#00bfff'
             };
-            let currentBlock = 2; // 默认放置草地
+            let currentBlock = 2;
+            let mcPlaceMode = false; // false = 挖掘，true = 放置
+
+            const mcModeBtn = $('mcModeBtn');
+            mcModeBtn.addEventListener('click', () => {
+                mcPlaceMode = !mcPlaceMode;
+                mcModeBtn.textContent = '当前模式：' + (mcPlaceMode ? '放置' : '挖掘');
+            });
 
             function initMcWorld() {
                 mcWorld = [];
@@ -1447,11 +1736,11 @@
                     mcWorld[y] = [];
                     for (let x = 0; x < MC_COLS; x++) {
                         if (y > 10) {
-                            mcWorld[y][x] = Math.random() > 0.2 ? 3 : 1; // 底下全是石头或泥土
+                            mcWorld[y][x] = Math.random() > 0.2 ? 3 : 1;
                         } else if (y === 10) {
-                            mcWorld[y][x] = 2; // 表面是草地
+                            mcWorld[y][x] = 2;
                         } else {
-                            mcWorld[y][x] = 0; // 上面是空气
+                            mcWorld[y][x] = 0;
                         }
                     }
                 }
@@ -1465,8 +1754,7 @@
                         if (type !== 0) {
                             mcCtx.fillStyle = BLOCK_TYPES[type];
                             mcCtx.fillRect(x * MC_BLOCK, y * MC_BLOCK, MC_BLOCK, MC_BLOCK);
-                            
-                            // 简单的像素边缘效果
+
                             mcCtx.fillStyle = 'rgba(255,255,255,0.1)';
                             mcCtx.fillRect(x * MC_BLOCK, y * MC_BLOCK, MC_BLOCK, 2);
                             mcCtx.fillStyle = 'rgba(0,0,0,0.2)';
@@ -1486,7 +1774,7 @@
                 e.preventDefault();
                 const rect = mcCanvas.getBoundingClientRect();
                 let clientX, clientY;
-                
+
                 if (e.touches && e.touches.length > 0) {
                     clientX = e.touches[0].clientX;
                     clientY = e.touches[0].clientY;
@@ -1497,16 +1785,16 @@
 
                 const scaleX = mcCanvas.width / rect.width;
                 const scaleY = mcCanvas.height / rect.height;
-                
+
                 const x = Math.floor((clientX - rect.left) * scaleX / MC_BLOCK);
                 const y = Math.floor((clientY - rect.top) * scaleY / MC_BLOCK);
 
                 if (x >= 0 && x < MC_COLS && y >= 0 && y < MC_ROWS) {
-                    if (e.button === 2 || e.touches && e.touches.length > 1) {
-                        // 右键 / 双指放置方块
+                    // 桌面端右键 / 显式"放置模式" → 放置；否则挖掘
+                    const shouldPlace = mcPlaceMode || e.button === 2;
+                    if (shouldPlace) {
                         mcWorld[y][x] = currentBlock;
                     } else {
-                        // 左键 / 单指挖掘方块
                         mcWorld[y][x] = 0;
                     }
                 }
@@ -1528,12 +1816,18 @@
             }
 
             function openMcGame() { toggleMenu(false); $('mcGameOverlay').classList.add('visible'); startMcGame(); }
-            function closeMcGame() { $('mcGameOverlay').classList.remove('visible'); stopMcGame(); }
-            
+            function closeMcGame() {
+                $('mcGameOverlay').classList.remove('visible');
+                stopMcGame();
+                mcPlaceMode = false;
+                mcModeBtn.textContent = '当前模式：挖掘';
+            }
+
             $('mcGameTriggerDesktop').addEventListener('click', openMcGame);
             $('mcGameTriggerMobile').addEventListener('click', openMcGame);
             $('mcGameCloseBtn').addEventListener('click', closeMcGame);
 
+            /* ---------- 启动 ---------- */
             applySettings();
             bindRipples();
             updateSplashText();
