@@ -46,7 +46,6 @@
             --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
         }
         [data-theme="dark"] {
-            --default-bg-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80');
             --bg: #121212;
             --text: #f0f0f0;
             --text-secondary: #888888;
@@ -78,10 +77,16 @@
 
         * { margin:0; padding:0; box-sizing:border-box; }
 
+        /* 核心修复：防止元素撑开视口导致整体偏右 */
         html, body {
             touch-action: manipulation;
             -webkit-text-size-adjust: 100%;
             text-size-adjust: 100%;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
         }
 
         body {
@@ -91,15 +96,31 @@
             background-position: center;
             background-attachment: fixed;
             font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-            display: flex; justify-content: center; align-items: center;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
             min-height: 100vh;
-            padding: 1rem;
             padding-top: calc(var(--topbar-height) + var(--safe-top) + 1rem);
             padding-bottom: calc(1rem + var(--safe-bottom));
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
             transition: background-color 0.6s var(--ease-smooth), color 0.6s var(--ease-smooth), background-image 0.6s var(--ease-smooth);
         }
+
+        .container {
+            text-align: center;
+            padding: 1.2rem;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto !important; /* 强制居中 */
+            position: relative;
+            z-index: 2;
+            transition: max-width 0.6s var(--ease-spring);
+        }
+        @media (min-width: 769px) { .container { padding: 2rem; } }
+        html.view-desktop .container { max-width: 1200px; }
+        html.view-tablet .container { max-width: 800px; }
+        html.view-phone .container { max-width: 480px; }
+        html.view-tv .container { max-width: 1920px; font-size: 1.2rem; }
 
         @keyframes contentEnter {
             0% { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(8px); }
@@ -122,13 +143,6 @@
         html.view-desktop #hamburgerBtn, html.view-desktop .sidebar-menu, html.view-desktop .menu-overlay { display: none !important; }
         html.view-desktop .desktop-nav { display: flex !important; }
         html:not(.view-desktop) .desktop-nav { display: none !important; }
-
-        .container { text-align:center; padding: 1.2rem; width:100%; margin:auto; position: relative; z-index: 2; transition: max-width 0.6s var(--ease-spring); }
-        @media (min-width: 769px) { .container { padding: 2rem; } }
-        html.view-desktop .container { max-width: 1200px; }
-        html.view-tablet .container { max-width: 800px; }
-        html.view-phone .container { max-width: 480px; }
-        html.view-tv .container { max-width: 1920px; font-size: 1.2rem; }
 
         .top-bar {
             position: fixed; top:0; left:0; right:0;
@@ -167,7 +181,6 @@
         .nav-btn:hover { transform: translateY(-1px); }
         .nav-btn:active { transform: scale(0.95); }
 
-        /* 下拉菜单 */
         .dropdown { position: relative; }
         .dropdown-content {
             display: none; position: absolute; right: 0; top: 100%;
@@ -214,24 +227,28 @@
         body.color-md1 .btn:hover, body.color-md1 .download-btn-action:hover { background-color: var(--accent-hover) !important; transform: translateY(0); box-shadow: 0 3px 6px rgba(0,0,0,0.25) !important; }
         body.color-md1 .btn:active, body.color-md1 .download-btn-action:active { transform: translateY(1px); box-shadow: 0 1px 2px rgba(0,0,0,0.2) !important; }
 
-        /* ================= 玻璃主题（透明模式） ================= */
-        html body.glass-mode .top-bar {
+        /* ================= 玻璃与液态玻璃主题 ================= */
+        html body.glass-mode .top-bar,
+        html body.liquid-glass-mode .top-bar {
             background: rgba(255,255,255,0.32) !important;
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-bottom: 1px solid rgba(255,255,255,0.35) !important;
             box-shadow: 0 4px 16px rgba(0,0,0,0.06) !important;
         }
-        html[data-theme="dark"] body.glass-mode .top-bar {
+        html[data-theme="dark"] body.glass-mode .top-bar,
+        html[data-theme="dark"] body.liquid-glass-mode .top-bar {
             background: rgba(18,18,18,0.55) !important;
             border-bottom: 1px solid rgba(255,255,255,0.08) !important;
         }
-        html body.glass-mode .site-title { color: var(--text) !important; }
-        html body.glass-mode .hamburger-line { background-color: var(--text) !important; }
-        html body.glass-mode .nav-btn { color: var(--text) !important; background: rgba(255,255,255,0.25) !important; }
-        html body.glass-mode .nav-btn:hover { background: rgba(255,255,255,0.4) !important; }
-        html[data-theme="dark"] body.glass-mode .nav-btn { color: #fff !important; background: rgba(255,255,255,0.1) !important; }
-        html[data-theme="dark"] body.glass-mode .nav-btn:hover { background: rgba(255,255,255,0.18) !important; }
+        html body.glass-mode .site-title,
+        html body.liquid-glass-mode .site-title { color: var(--text) !important; }
+        html body.glass-mode .hamburger-line,
+        html body.liquid-glass-mode .hamburger-line { background-color: var(--text) !important; }
+        html body.glass-mode .nav-btn,
+        html body.liquid-glass-mode .nav-btn { color: var(--text) !important; background: rgba(255,255,255,0.25) !important; }
+        html[data-theme="dark"] body.glass-mode .nav-btn,
+        html[data-theme="dark"] body.liquid-glass-mode .nav-btn { color: #fff !important; background: rgba(255,255,255,0.1) !important; }
 
         html body.glass-mode .announcement,
         html body.glass-mode .download-item,
@@ -242,10 +259,20 @@
         html body.glass-mode .calc-modal,
         html body.glass-mode .dialpad-modal,
         html body.glass-mode .easter-egg-modal,
-        html body.glass-mode .dropdown-content {
+        html body.glass-mode .dropdown-content,
+        html body.liquid-glass-mode .announcement,
+        html body.liquid-glass-mode .download-item,
+        html body.liquid-glass-mode .sidebar-menu,
+        html body.liquid-glass-mode .settings-modal,
+        html body.liquid-glass-mode .about-modal,
+        html body.liquid-glass-mode .game-modal,
+        html body.liquid-glass-mode .calc-modal,
+        html body.liquid-glass-mode .dialpad-modal,
+        html body.liquid-glass-mode .easter-egg-modal,
+        html body.liquid-glass-mode .dropdown-content {
             background: rgba(255,255,255,0.42) !important;
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(200%);
+            -webkit-backdrop-filter: blur(24px) saturate(200%);
             border: 1px solid rgba(255,255,255,0.5) !important;
             box-shadow: 0 8px 32px rgba(0,0,0,0.10) !important;
         }
@@ -258,120 +285,7 @@
         html[data-theme="dark"] body.glass-mode .calc-modal,
         html[data-theme="dark"] body.glass-mode .dialpad-modal,
         html[data-theme="dark"] body.glass-mode .easter-egg-modal,
-        html[data-theme="dark"] body.glass-mode .dropdown-content {
-            background: rgba(30,30,30,0.55) !important;
-            border: 1px solid rgba(255,255,255,0.10) !important;
-        }
-        html body.glass-mode .game-header,
-        html body.glass-mode .settings-nav,
-        html body.glass-mode .settings-content,
-        html body.glass-mode .game-content {
-            background: transparent !important;
-            border-color: rgba(255,255,255,0.15) !important;
-        }
-        html body.glass-mode .announcement-title { color: var(--text) !important; }
-        html body.glass-mode .announcement-subtitle,
-        html body.glass-mode .download-text { color: var(--text-secondary) !important; }
-        html body.glass-mode .menu-item:hover { background: rgba(255,255,255,0.25) !important; }
-        html[data-theme="dark"] body.glass-mode .menu-item:hover { background: rgba(255,255,255,0.08) !important; }
-
-        /* ================= 拟物化主题 ================= */
-        html body.retro-mode .announcement,
-        html body.retro-mode .download-item {
-            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%) !important;
-            border: 1px solid #c0c0c0 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 1px 0 #ffffff inset, 0 4px 10px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.08) !important;
-        }
-        html[data-theme="dark"] body.retro-mode .announcement,
-        html[data-theme="dark"] body.retro-mode .download-item {
-            background: linear-gradient(180deg, #3a3a3a 0%, #242424 100%) !important;
-            border: 1px solid #0f0f0f !important;
-            box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 4px 10px rgba(0,0,0,0.5) !important;
-        }
-        html body.retro-mode .announcement-title { color: var(--text) !important; }
-        html body.retro-mode .announcement-subtitle { color: var(--text-secondary) !important; }
-        html body.retro-mode .download-text { color: var(--download-btn-text) !important; }
-
-        html body.retro-mode .top-bar {
-            background: linear-gradient(180deg, var(--bg) 0%, rgba(0,0,0,0.06) 100%) !important;
-            border-bottom: 1px solid rgba(0,0,0,0.2) !important;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.12) !important;
-        }
-        html body.retro-mode .site-title { color: var(--text) !important; }
-        html body.retro-mode .hamburger-line { background-color: var(--text) !important; }
-        html body.retro-mode .nav-btn {
-            color: var(--text) !important;
-            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(220,220,220,0.9) 100%) !important;
-            border: 1px solid rgba(0,0,0,0.15) !important;
-            box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 4px rgba(0,0,0,0.1) !important;
-        }
-        html[data-theme="dark"] body.retro-mode .nav-btn {
-            color: #fff !important;
-            background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%) !important;
-            border: 1px solid #000 !important;
-        }
-
-        html body.retro-mode .btn,
-        html body.retro-mode .download-btn-action {
-            background: linear-gradient(180deg, var(--btn-primary) 0%, var(--btn-primary-hover) 100%) !important;
-            border: 1px solid rgba(0,0,0,0.25) !important;
-            border-radius: 10px !important;
-            box-shadow: 0 1px 0 rgba(255,255,255,0.35) inset, 0 3px 6px rgba(0,0,0,0.18) !important;
-        }
-        html body.retro-mode .btn:active,
-        html body.retro-mode .download-btn-action:active {
-            box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 1px 2px rgba(0,0,0,0.2) !important;
-            transform: translateY(1px) !important;
-        }
-
-        html body.retro-mode .settings-modal,
-        html body.retro-mode .about-modal,
-        html body.retro-mode .game-modal,
-        html body.retro-mode .calc-modal,
-        html body.retro-mode .dialpad-modal,
-        html body.retro-mode .easter-egg-modal,
-        html body.retro-mode .sidebar-menu {
-            border: 1px solid rgba(0,0,0,0.25) !important;
-            box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 12px 32px rgba(0,0,0,0.22) !important;
-        }
-
-        /* ================= 液态玻璃主题 ================= */
-        html body.liquid-glass-mode .top-bar {
-            background: rgba(255,255,255,0.28) !important;
-            backdrop-filter: blur(28px) saturate(200%);
-            -webkit-backdrop-filter: blur(28px) saturate(200%);
-            border-bottom: 1px solid rgba(255,255,255,0.45) !important;
-        }
-        html[data-theme="dark"] body.liquid-glass-mode .top-bar {
-            background: rgba(18,18,18,0.5) !important;
-            border-bottom: 1px solid rgba(255,255,255,0.12) !important;
-        }
-        html body.liquid-glass-mode .site-title { color: var(--text) !important; }
-        html body.liquid-glass-mode .hamburger-line { background-color: var(--text) !important; }
-        html body.liquid-glass-mode .nav-btn { color: var(--text) !important; background: rgba(255,255,255,0.22) !important; border: 1px solid rgba(255,255,255,0.5) !important; }
-        html[data-theme="dark"] body.liquid-glass-mode .nav-btn { color: #fff !important; background: rgba(255,255,255,0.1) !important; border: 1px solid rgba(255,255,255,0.15) !important; }
-
-        html body.liquid-glass-mode .announcement,
-        html body.liquid-glass-mode .download-item,
-        html body.liquid-glass-mode .sidebar-menu,
-        html body.liquid-glass-mode .settings-modal,
-        html body.liquid-glass-mode .about-modal,
-        html body.liquid-glass-mode .game-modal,
-        html body.liquid-glass-mode .calc-modal,
-        html body.liquid-glass-mode .dialpad-modal,
-        html body.liquid-glass-mode .easter-egg-modal,
-        html body.liquid-glass-mode .dropdown-content {
-            position: relative;
-            background: rgba(255,255,255,0.22) !important;
-            backdrop-filter: blur(40px) saturate(220%);
-            -webkit-backdrop-filter: blur(40px) saturate(220%);
-            border: 1px solid rgba(255,255,255,0.55) !important;
-            border-radius: 22px !important;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.12),
-                        inset 0 1px 0 rgba(255,255,255,0.7),
-                        inset 0 -1px 0 rgba(255,255,255,0.2) !important;
-        }
+        html[data-theme="dark"] body.glass-mode .dropdown-content,
         html[data-theme="dark"] body.liquid-glass-mode .announcement,
         html[data-theme="dark"] body.liquid-glass-mode .download-item,
         html[data-theme="dark"] body.liquid-glass-mode .sidebar-menu,
@@ -382,43 +296,55 @@
         html[data-theme="dark"] body.liquid-glass-mode .dialpad-modal,
         html[data-theme="dark"] body.liquid-glass-mode .easter-egg-modal,
         html[data-theme="dark"] body.liquid-glass-mode .dropdown-content {
-            background: rgba(28,28,28,0.45) !important;
-            border: 1px solid rgba(255,255,255,0.14) !important;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.4),
-                        inset 0 1px 0 rgba(255,255,255,0.12) !important;
+            background: rgba(30,30,30,0.55) !important;
+            border: 1px solid rgba(255,255,255,0.10) !important;
         }
-        html body.liquid-glass-mode .announcement { overflow: hidden; }
-        html body.liquid-glass-mode .announcement::before,
-        html body.liquid-glass-mode .download-item::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: linear-gradient(135deg,
-                rgba(255,255,255,0.35) 0%,
-                rgba(255,255,255,0.0) 38%,
-                rgba(255,255,255,0.0) 62%,
-                rgba(255,255,255,0.16) 100%);
-            pointer-events: none;
-            z-index: 0;
+        
+        /* 修复设置面板、游戏面板内容区实色背景导致遮挡毛玻璃的问题 */
+        html body.glass-mode .settings-nav,
+        html body.glass-mode .settings-content,
+        html body.glass-mode .game-header,
+        html body.glass-mode .game-content,
+        html body.liquid-glass-mode .settings-nav,
+        html body.liquid-glass-mode .settings-content,
+        html body.liquid-glass-mode .game-header,
+        html body.liquid-glass-mode .game-content {
+            background: transparent !important;
+            border-color: rgba(255,255,255,0.2) !important;
         }
-        html body.liquid-glass-mode .download-text,
-        html body.liquid-glass-mode .download-btn-action,
-        html body.liquid-glass-mode .announcement-title,
-        html body.liquid-glass-mode .announcement-subtitle {
-            position: relative;
-            z-index: 1;
-        }
+        
+        html body.glass-mode .announcement-title,
         html body.liquid-glass-mode .announcement-title { color: var(--text) !important; }
-        html body.liquid-glass-mode .announcement-subtitle { color: var(--text-secondary) !important; }
-        html body.liquid-glass-mode .download-text { color: var(--download-btn-text) !important; }
-        html body.liquid-glass-mode .download-item:hover {
-            transform: translateY(-3px) scale(1.01) !important;
-            box-shadow: 0 14px 40px rgba(0,0,0,0.16),
-                        inset 0 1px 0 rgba(255,255,255,0.7) !important;
+        html body.glass-mode .announcement-subtitle,
+        html body.glass-mode .download-text,
+        html body.liquid-glass-mode .announcement-subtitle,
+        html body.liquid-glass-mode .download-text { color: var(--text-secondary) !important; }
+        html body.glass-mode .menu-item:hover,
+        html body.liquid-glass-mode .menu-item:hover { background: rgba(255,255,255,0.25) !important; }
+
+        /* ================= 拟物化主题 ================= */
+        html body.retro-mode .announcement,
+        html body.retro-mode .download-item {
+            background: linear-gradient(180deg, #ffffff 0%, #ececec 100%) !important;
+            border: 1px solid #c0c0c0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 1px 0 #ffffff inset, 0 4px 10px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.08) !important;
         }
-        html body.liquid-glass-mode .menu-item:hover { background: rgba(255,255,255,0.2) !important; }
-        html[data-theme="dark"] body.liquid-glass-mode .menu-item:hover { background: rgba(255,255,255,0.08) !important; }
+        html body.retro-mode .top-bar {
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(0,0,0,0.06) 100%) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.2) !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12) !important;
+        }
+        html body.retro-mode .nav-btn {
+            color: var(--text) !important;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(220,220,220,0.9) 100%) !important;
+            border: 1px solid rgba(0,0,0,0.15) !important;
+            box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 4px rgba(0,0,0,0.1) !important;
+        }
+        html[data-theme="dark"] body.retro-mode .nav-btn {
+            color: #fff !important;
+            background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%) !important;
+        }
 
         /* ================= 彩虹壁纸 ================= */
         body.bg-rainbow {
@@ -433,65 +359,33 @@
         }
 
         /* ================= Ore UI 专属风格 ================= */
-        body.ore-ui-mode {
-            background-color: #111 !important; color: #ffffff !important;
-        }
+        body.ore-ui-mode { background-color: #111 !important; color: #ffffff !important; }
         body.ore-ui-mode .top-bar { background-color: #0f0f0f !important; border-bottom: 2px solid #000 !important; box-shadow: none !important; }
         body.ore-ui-mode .site-title { color: #ffffff !important; font-weight: bold; letter-spacing: 1px; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .hamburger-line { background-color: #ffffff !important; }
         body.ore-ui-mode .nav-btn { color: #ffffff !important; background: #48494a !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: inset 1px 1px 0 #5f6062, inset -1px -1px 0 #212121; }
-
         body.ore-ui-mode .sidebar-menu { background-color: #313131 !important; border-left: 2px solid #000 !important; color: #fff !important; }
         body.ore-ui-mode .sidebar-header { color: #fff !important; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .menu-item { color: #fff !important; border-bottom: 1px solid #5a5a5a !important; }
         body.ore-ui-mode .menu-item:hover { background-color: #5f6062 !important; }
-        body.ore-ui-mode .menu-divider { background-color: #000 !important; }
-
         body.ore-ui-mode h1, body.ore-ui-mode .download-text { color: #fff !important; text-shadow: 1px 1px 0 #000; }
-        body.ore-ui-mode .download-item,
-        body.ore-ui-mode .announcement {
-            background-color: #313131 !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #000 !important;
-        }
+        body.ore-ui-mode .download-item, body.ore-ui-mode .announcement { background-color: #313131 !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5a5a5a, inset -2px -2px 0 #000 !important; }
         body.ore-ui-mode .download-item:hover { border-color: #5a5a5a !important; }
         body.ore-ui-mode .announcement-title { color: #4caf50 !important; text-shadow: 1px 1px 0 #000; }
         body.ore-ui-mode .announcement-subtitle { color: #aaaaaa !important; }
-
-        body.ore-ui-mode .btn,
-        body.ore-ui-mode .download-btn-action {
-            background-color: #48494a !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important;
-        }
-        body.ore-ui-mode .btn:hover,
-        body.ore-ui-mode .download-btn-action:hover { background-color: #5f6062 !important; transform: none; }
-        body.ore-ui-mode .btn:active,
-        body.ore-ui-mode .download-btn-action:active { background-color: #212121 !important; box-shadow: inset 2px 2px 0 #000, inset -2px -2px 0 #5f6062 !important; }
-
-        body.ore-ui-mode .game-modal,
-        body.ore-ui-mode .settings-modal,
-        body.ore-ui-mode .about-modal,
-        body.ore-ui-mode .calc-modal,
-        body.ore-ui-mode .dialpad-modal,
-        body.ore-ui-mode .easter-egg-modal,
-        body.ore-ui-mode .dropdown-content {
-            background-color: #1e1e1f !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: inset 0 0 0 2px #5a5a5a, 0 10px 30px rgba(0,0,0,0.8) !important; color: #fff !important;
-        }
-        body.ore-ui-mode .game-header,
-        body.ore-ui-mode .settings-nav { background-color: #000 !important; border-bottom: 2px solid #000 !important; height: 60px; }
-        body.ore-ui-mode .game-title,
-        body.ore-ui-mode .settings-nav-title { color: #fff !important; font-size: 20px; font-weight: bold; text-shadow: 2px 2px 0 #000; letter-spacing: 1px; }
-        body.ore-ui-mode .game-content,
-        body.ore-ui-mode .settings-content { background-color: #313131 !important; padding-top: 10px; }
-        body.ore-ui-mode .game-close-btn,
-        body.ore-ui-mode .settings-close-btn,
-        body.ore-ui-mode .mobile-btn { background-color: #48494a !important; border: 2px solid #000 !important; color: #fff !important; border-radius: 0 !important; font-size: 18px; font-weight: bold; text-shadow: 1px 1px 0 #000; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important; }
-        body.ore-ui-mode .settings-header-title { color: #fff !important; border-bottom: 2px solid #000 !important; padding-bottom: 10px; font-size: 22px; text-shadow: 1px 1px 0 #000; }
-        body.ore-ui-mode .setting-row { border-bottom: 1px solid #000 !important; padding: 16px 0; }
-        body.ore-ui-mode .setting-label { color: #fff !important; font-size: 16px; }
-        body.ore-ui-mode .retro-select { background-color: #48494a !important; border: 2px solid #000 !important; color: #fff !important; border-radius: 0 !important; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important; }
-        body.ore-ui-mode .retro-switch { background-color: #5a5a5a !important; border: 2px solid #000 !important; border-radius: 0 !important; width: 46px; height: 24px; }
+        body.ore-ui-mode .btn, body.ore-ui-mode .download-btn-action { background-color: #48494a !important; border: 2px solid #000 !important; border-radius: 0 !important; color: #fff !important; box-shadow: inset 2px 2px 0 #5f6062, inset -2px -2px 0 #212121 !important; }
+        body.ore-ui-mode .btn:hover, body.ore-ui-mode .download-btn-action:hover { background-color: #5f6062 !important; transform: none; }
+        body.ore-ui-mode .settings-modal, body.ore-ui-mode .about-modal, body.ore-ui-mode .game-modal, body.ore-ui-mode .calc-modal, body.ore-ui-mode .dialpad-modal, body.ore-ui-mode .easter-egg-modal { background-color: #1e1e1f !important; border: 2px solid #000 !important; border-radius: 0 !important; box-shadow: inset 0 0 0 2px #5a5a5a, 0 10px 30px rgba(0,0,0,0.8) !important; color: #fff !important; }
+        body.ore-ui-mode .game-header, body.ore-ui-mode .settings-nav { background-color: #000 !important; border-bottom: 2px solid #000 !important; height: 60px; }
+        body.ore-ui-mode .game-title, body.ore-ui-mode .settings-nav-title { color: #fff !important; text-shadow: 2px 2px 0 #000; }
+        body.ore-ui-mode .game-content, body.ore-ui-mode .settings-content { background-color: #313131 !important; }
+        body.ore-ui-mode .settings-header-title { color: #fff !important; border-bottom: 2px solid #000 !important; }
+        body.ore-ui-mode .setting-row { border-bottom: 1px solid #000 !important; }
+        body.ore-ui-mode .setting-label { color: #fff !important; }
+        body.ore-ui-mode .retro-select { background-color: #48494a !important; border: 2px solid #000 !important; color: #fff !important; border-radius: 0 !important; }
+        body.ore-ui-mode .retro-switch { background-color: #5a5a5a !important; border: 2px solid #000 !important; border-radius: 0 !important; }
         body.ore-ui-mode .retro-switch.on { background-color: #388e3c !important; }
-        body.ore-ui-mode .retro-switch .knob { border-radius: 0 !important; background: #ffffff !important; width: 18px !important; height: 18px !important; top: 1px; left: 2px; box-shadow: none !important; border: 2px solid #000; }
-        body.ore-ui-mode .retro-switch.on .knob { transform: translateX(20px) !important; }
-        body.ore-ui-mode .retro-switch:active .knob { width: 18px !important; }
+        body.ore-ui-mode .retro-switch .knob { border-radius: 0 !important; background: #ffffff !important; border: 2px solid #000; }
 
         /* ================= 通用基础组件 ================= */
         .menu-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--modal-overlay); z-index: 1000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s var(--ease-smooth), visibility 0.4s var(--ease-smooth); }
@@ -531,30 +425,25 @@
         .footer-note { margin-top:1.5rem; font-size:0.6rem; color:var(--text-secondary); letter-spacing:0.12em; text-transform:uppercase; }
 
         .ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.4); transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none; }
-        [data-theme="dark"] .ripple { background: rgba(255, 255, 255, 0.2); }
         @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
 
         .fx-container { position: fixed; top:0; left:0; right:0; bottom:0; pointer-events: none; z-index: 1; overflow: hidden; transition: opacity 0.8s var(--ease-smooth); }
         .particle { position: fixed; top: -30px; user-select: none; animation: fall linear forwards; }
         @keyframes fall { 0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(105vh) translateX(var(--sway)) rotate(720deg); opacity: 0; } }
 
-        .fireworks-container { position: fixed; top:0; left:0; right:0; bottom:0; pointer-events: none; z-index: 999; overflow: hidden; transition: opacity 0.8s var(--ease-smooth); }
-        .firework-particle { position: absolute; width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, -50%); animation: explode 1.4s var(--ease-smooth) forwards; }
-        @keyframes explode { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; box-shadow: 0 0 12px currentColor; } 70% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; box-shadow: none; } }
-
         /* 弹窗系统通用 */
-        .settings-overlay, .about-overlay, .easter-egg-overlay, .calc-overlay, .dialpad-overlay, .more-overlay, .game-overlay {
+        .settings-overlay, .about-overlay, .easter-egg-overlay, .calc-overlay, .dialpad-overlay, .game-overlay, .vm-overlay {
             display: flex; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             background-color: var(--modal-overlay); z-index: 2100;
             justify-content: center; align-items: center; padding: 1rem;
             opacity: 0; visibility: hidden; pointer-events: none;
             transition: opacity 0.4s var(--ease-smooth), visibility 0.4s var(--ease-smooth);
         }
-        .settings-overlay.visible, .about-overlay.visible, .easter-egg-overlay.visible, .calc-overlay.visible, .dialpad-overlay.visible, .more-overlay.visible, .game-overlay.visible {
+        .settings-overlay.visible, .about-overlay.visible, .easter-egg-overlay.visible, .calc-overlay.visible, .dialpad-overlay.visible, .game-overlay.visible, .vm-overlay.visible {
             opacity: 1; visibility: visible; pointer-events: auto;
         }
 
-        .settings-modal, .about-modal, .easter-egg-modal, .calc-modal, .dialpad-modal, .more-modal, .game-modal {
+        .settings-modal, .about-modal, .easter-egg-modal, .calc-modal, .dialpad-modal, .game-modal {
             background-color:var(--modal-bg); border-radius:24px;
             box-shadow:0 24px 64px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.1);
             border:1px solid var(--divider);
@@ -564,7 +453,7 @@
             transition: all 0.5s var(--ease-spring);
         }
         .settings-overlay.visible .settings-modal, .about-overlay.visible .about-modal, .easter-egg-overlay.visible .easter-egg-modal,
-        .calc-overlay.visible .calc-modal, .dialpad-overlay.visible .dialpad-modal, .more-overlay.visible .more-modal, .game-overlay.visible .game-modal {
+        .calc-overlay.visible .calc-modal, .dialpad-overlay.visible .dialpad-modal, .game-overlay.visible .game-modal {
             opacity: 1; transform: scale(1) translateY(0);
         }
 
@@ -581,16 +470,6 @@
         .mobile-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; width: 100%; }
         .mobile-btn { background: var(--menu-item-hover); border: 1px solid var(--divider); color: var(--text); padding: 12px 20px; border-radius: 8px; font-size: 18px; cursor: pointer; user-select: none; min-width: 60px; }
         .mobile-btn:active { background: var(--divider); }
-
-        /* MD1 游戏窗口适配 */
-        body.color-md1 .game-modal { background-color: #fff !important; border: none !important; border-radius: 4px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important; }
-        body.color-md1 .game-header { background-color: #fff !important; border-bottom: 1px solid #eee !important; }
-        body.color-md1 .game-title { color: #333 !important; }
-        body.color-md1 .game-content { background-color: #fafafa !important; }
-        body.color-md1 .game-hint { color: #666 !important; }
-        body.color-md1 .mobile-btn { background-color: var(--accent) !important; color: #fff !important; border-radius: 4px !important; border: none; }
-        body.color-md1 .mobile-btn:active { background-color: var(--accent-hover) !important; }
-        body.color-md1 .game-close-btn { background-color: #f0f0f0; color: #333; border: none; }
 
         /* 计算器与拨号盘 */
         .calc-display, .dialpad-display { background: var(--dial-display-bg); color: var(--dial-display-text); border-radius: 20px; padding: 1rem; text-align: right; font-size: 2.5rem; margin-bottom: 1rem; min-height: 80px; display: flex; align-items: center; justify-content: flex-end; overflow-x: auto; white-space: nowrap; transition: all 0.4s; box-shadow: inset 0 2px 8px rgba(0,0,0,0.05); }
@@ -613,10 +492,7 @@
         .setting-row:last-of-type { border-bottom: none; }
         .setting-label { font-size: 15px; color: var(--text); flex: 1; text-align: left; }
         .retro-select { padding: 8px 32px 8px 12px; border-radius: 8px; font-size: 14px; font-family: inherit; cursor: pointer; outline: none; border: 1px solid var(--divider); background-color: var(--bg); color: var(--text); background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 10px auto; transition: all 0.3s var(--ease-spring); -webkit-appearance: none; appearance: none; }
-        .retro-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,119,204,0.2); }
-        .retro-select:active { transform: scale(0.96); }
         [data-theme="dark"] .retro-select { background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23aaa%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); }
-        .retro-select:disabled { opacity: 0.5; cursor: not-allowed; }
         .retro-switch { width: 51px; height: 31px; border-radius: 16px !important; position: relative; cursor: pointer; border: none; background: var(--toggle-off); transition: background 0.4s var(--ease-spring); flex-shrink: 0; -webkit-appearance: none; appearance: none; }
         .retro-switch.on { background: var(--toggle-on); }
         .retro-switch .knob { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; background: #fff; border-radius: 50% !important; box-shadow: 0 3px 8px rgba(0,0,0,0.15), 0 3px 1px rgba(0,0,0,0.06); transition: transform 0.4s var(--ease-spring); }
@@ -628,12 +504,6 @@
         .calc-modal { max-width:340px; padding:1rem; }
         .dialpad-modal { max-width:280px; padding:1rem; }
 
-        /* 深色模式兜底 */
-        [data-theme="dark"] .calc-key:not(.operator):not(.equals):not(.clear), [data-theme="dark"] .dial-key { background: #333 !important; color: #fff !important; }
-        [data-theme="dark"] .calc-display, [data-theme="dark"] .dialpad-display { background: #000 !important; color: #fff !important; }
-        [data-theme="dark"] .about-title { color: #f0f0f0; }
-        [data-theme="dark"] .about-info p { color: #aaa; }
-
         @media (max-width: 768px) {
             .settings-overlay { align-items: flex-end; padding: 0; }
             .settings-modal { max-width: 100vw; height: auto; max-height: 90vh; border-radius: 24px 24px 0 0 !important; transform: translateY(100%); opacity: 1; }
@@ -644,6 +514,151 @@
         .version-text:active { transform: scale(0.9); }
         .version-label { color: var(--version-label-color); font-weight: 500; }
         .version-number { color: var(--accent); font-weight: 600; margin-left: 5px; }
+
+        /* ================= 虚拟机系统样式 ================= */
+        .vm-modal {
+            background: #000; border-radius: 12px; overflow: hidden;
+            width: 100%; max-width: 1024px; height: 90vh; max-height: 800px;
+            display: flex; flex-direction: column; position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5); border: 1px solid var(--divider);
+            opacity: 0; transform: scale(0.95); transition: all 0.5s var(--ease-spring);
+        }
+        .vm-overlay.visible .vm-modal { opacity: 1; transform: scale(1); }
+        
+        .vm-header { display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 50px; background: #222; color: white; border-bottom: 1px solid #333; flex-shrink: 0; }
+        .vm-tabs { display: flex; gap: 8px; }
+        .vm-tabs button { background: #333; border: 1px solid #444; color: #aaa; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .vm-tabs button.active { background: #007aff; color: white; border-color: #007aff; }
+        .vm-tabs button:hover:not(.active) { background: #444; color: white; }
+        .vm-close-btn { background: #ff3b30; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        
+        .vm-screen { flex: 1; position: relative; overflow: hidden; background: #000; }
+        .os-view { display: none; width: 100%; height: 100%; position: absolute; top:0; left:0; }
+        .os-view.active { display: block; }
+        
+        /* --- Windows 10 --- */
+        .win10-view { background: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1600&q=80') center/cover; }
+        .win10-taskbar { position: absolute; bottom: 0; left: 0; width: 100%; height: 40px; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: flex; align-items: center; padding: 0 10px; gap: 10px; }
+        .win10-start { width: 36px; height: 32px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+        .win10-start:hover { background: rgba(255,255,255,0.1); }
+        .win10-start svg { width: 20px; fill: #00adef; }
+        .win10-search { width: 150px; height: 28px; background: rgba(255,255,255,0.1); border-radius: 4px; display: flex; align-items: center; padding: 0 10px; color: #ccc; font-size: 12px; }
+        .win10-apps { display: flex; gap: 5px; margin-left: 10px; }
+        .win10-app-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.15); border-radius: 4px; display: flex; justify-content: center; align-items: center; color: white; font-size: 16px; cursor: pointer; }
+        .win10-app-icon:hover { background: rgba(255,255,255,0.25); }
+        .win10-time { margin-left: auto; color: white; font-size: 12px; text-align: right; line-height: 1.2; padding-right: 10px; }
+
+        /* --- macOS --- */
+        .macos-view { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .macos-menubar { position: absolute; top: 0; left: 0; width: 100%; height: 24px; background: rgba(255,255,255,0.3); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 12px; color: #fff; font-weight: 500; }
+        .macos-dock { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(255,255,255,0.2); backdrop-filter: blur(20px); border-radius: 20px; padding: 8px; border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .macos-app-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 20px; transition: transform 0.2s; cursor: pointer; background: #fff; }
+        .macos-app-icon:hover { transform: translateY(-5px) scale(1.1); }
+
+        /* --- iPadOS --- */
+        .ipados-view { 
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover; 
+            display: flex; flex-direction: column; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* 小组件区 */
+        .ipados-widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-auto-rows: 120px;
+            gap: 16px;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+        .ipados-widget {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            color: #000;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+        /* 时钟小组件 */
+        .w-clock { grid-column: span 2; grid-row: span 2; display: flex; justify-content: center; align-items: center; padding: 15px; }
+        .w-clock-face { width: 100%; height: 100%; border-radius: 50%; background: #fff; position: relative; border: 2px solid #e0e0e0; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+        .w-clock-center { width: 8px; height: 8px; background: #000; border-radius: 50%; position: absolute; z-index: 10; }
+        .w-clock-hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; background: #000; border-radius: 4px; z-index: 5; }
+        .w-clock-hour { width: 4px; height: 25%; transform: translateX(-50%) rotate(0deg); }
+        .w-clock-min { width: 3px; height: 35%; transform: translateX(-50%) rotate(0deg); background: #333; }
+        .w-clock-sec { width: 2px; height: 40%; transform: translateX(-50%) rotate(0deg); background: #ff9500; }
+        /* 备忘录小组件 */
+        .w-notes { grid-column: span 2; grid-row: span 2; padding: 15px; display: flex; flex-direction: column; }
+        .w-notes-header { color: #f4c23e; font-weight: bold; font-size: 14px; margin-bottom: 8px; }
+        .w-notes-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .w-notes-body { font-size: 12px; color: #888; }
+        /* 日历小组件 */
+        .w-calendar { grid-column: span 2; grid-row: span 3; padding: 15px; display: flex; flex-direction: column; }
+        .w-cal-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
+        .w-cal-date { font-size: 32px; font-weight: 300; line-height: 1; }
+        .w-cal-day { color: #ff3b30; font-size: 12px; font-weight: 600; }
+        .w-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11px; color: #333; }
+        .w-cal-grid div { padding: 2px 0; }
+        .w-cal-header-row { color: #888; margin-bottom: 4px; }
+        .w-cal-current { background: #ff3b30; color: #fff !important; border-radius: 50%; }
+        
+        /* 天气小组件 */
+        .w-weather { grid-column: span 3; grid-row: span 4; background: rgba(30, 40, 50, 0.85); color: white; padding: 16px; display: flex; flex-direction: column; }
+        .w-weather-loc { font-size: 16px; font-weight: 500; display: flex; justify-content: space-between; }
+        .w-weather-temp { font-size: 48px; font-weight: 300; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+        .w-weather-desc { font-size: 12px; color: #ccc; text-align: right; }
+        .w-weather-forecast { margin-top: auto; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; font-size: 12px; }
+        .w-weather-day { text-align: center; display: flex; flex-direction: column; gap: 4px; }
+        
+        /* 地图小组件 */
+        .w-map { grid-column: span 3; grid-row: span 3; background: #e5e3df; padding: 0; position: relative; }
+        .w-map-bg { width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80') center/cover; opacity: 0.8; }
+        .w-map-pin { position: absolute; top: 40%; left: 50%; width: 30px; height: 30px; background: #007aff; border: 3px solid white; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .w-map-ui { position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .w-map-search { background: rgba(255,255,255,0.9); border-radius: 20px; padding: 6px 12px; font-size: 12px; color: #666; display: flex; align-items: center; gap: 6px; width: 100px; }
+        .w-map-icons { display: flex; gap: 8px; }
+        .w-map-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; justify-content: center; align-items: center; font-size: 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+        /* App 图标区 */
+        .ipados-apps {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            padding: 0 10px;
+            margin-bottom: auto;
+        }
+        .ipados-app { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+        .ipados-app-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); background: #fff; position: relative; }
+        .ipados-app-name { color: white; font-size: 11px; text-shadow: 0 1px 2px rgba(0,0,0,0.5); white-space: nowrap; }
+        .badge { position: absolute; top: -5px; right: -5px; background: #ff3b30; color: white; font-size: 12px; font-weight: bold; width: 22px; height: 22px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid #fff; }
+
+        /* Dock 栏 */
+        .ipados-dock {
+            margin: 0 auto; margin-bottom: 10px;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            padding: 12px 20px;
+            display: flex;
+            gap: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .ipados-dock .ipados-app-icon { width: 64px; height: 64px; border-radius: 16px; font-size: 32px; }
+        .ipados-dock .ipados-app-name { display: none; }
+        .dock-cal-icon { background: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 6px; }
+        .dock-cal-icon .red-top { color: #ff3b30; font-size: 12px; font-weight: bold; line-height: 1; }
+        .dock-cal-icon .num { font-size: 32px; font-weight: 300; color: #000; line-height: 1; text-align: center; }
+
+        @media (max-width: 768px) {
+            .vm-modal { border-radius: 0; height: 100vh; max-height: 100vh; }
+            .ipados-widgets-grid { display: none; } /* 移动端屏幕太小，隐藏桌面小组件只保留图标 */
+            .ipados-apps { grid-template-columns: repeat(4, 1fr); margin-top: 40px; }
+            .ipados-dock { gap: 10px; padding: 10px; }
+            .ipados-dock .ipados-app-icon { width: 50px; height: 50px; font-size: 24px; }
+        }
     </style>
 </head>
 <body>
@@ -667,6 +682,7 @@
                     <button id="dialpadTriggerDesktop">拨号盘 ☎</button>
                     <button id="tetrisTriggerDesktop">俄罗斯方块 🧱</button>
                     <button id="mcGameTriggerDesktop">沙盒游戏 ⛏️</button>
+                    <button id="vmTriggerDesktop">虚拟机 🖥️</button>
                 </div>
             </div>
         </nav>
@@ -697,6 +713,7 @@
         <div class="menu-section">游戏中心</div>
         <button class="menu-item" id="tetrisTriggerMobile"><span>俄罗斯方块</span><span>🧱</span></button>
         <button class="menu-item" id="mcGameTriggerMobile"><span>沙盒游戏</span><span>⛏️</span></button>
+        <button class="menu-item" id="vmTriggerMobile"><span>虚拟机环境</span><span>🖥️</span></button>
         <div class="menu-divider"></div>
         <div class="menu-section" data-i18n="links">链接</div>
         <a href="https://mcjs.cc" target="_blank" class="menu-item"><span data-i18n="webMC">网页版MC</span> <span>↗</span></a>
@@ -925,6 +942,201 @@
         </div>
     </div>
 
+    <!-- ================= 虚拟机环境弹窗 ================= -->
+    <div class="vm-overlay" id="vmOverlay">
+        <div class="vm-modal">
+            <div class="vm-header">
+                <div class="vm-tabs" id="vmTabs">
+                    <button data-os="win10">Windows 10</button>
+                    <button data-os="macos">macOS</button>
+                    <button data-os="ipados" class="active">iPadOS</button>
+                </div>
+                <button class="vm-close-btn" id="vmCloseBtn">退出虚拟机</button>
+            </div>
+            <div class="vm-screen" id="vmScreen">
+                
+                <!-- Windows 10 -->
+                <div class="os-view win10-view" id="os-win10">
+                    <div class="win10-taskbar">
+                        <div class="win10-start">
+                            <svg viewBox="0 0 88 88"><path d="M0 12.402l35.687-4.86.016 34.423-35.67.203.033-29.766zm35.67 33.529l.016 34.423-35.67-4.86v-29.766l35.654.203zm4.326-39.013L88 0v42.57l-48.004.402V6.918zm48.004 41.066V88l-48.004-6.63V47.37l48.004.402z"/></svg>
+                        </div>
+                        <div class="win10-search">🔍 在此处输入内容进行搜索</div>
+                        <div class="win10-apps">
+                            <div class="win10-app-icon">📁</div>
+                            <div class="win10-app-icon">🌐</div>
+                        </div>
+                        <div class="win10-time" id="win10Time">10:24<br>2026/11/27</div>
+                    </div>
+                </div>
+
+                <!-- macOS -->
+                <div class="os-view macos-view" id="os-macos">
+                    <div class="macos-menubar">
+                        <div style="display:flex; gap:15px; font-weight:bold;">
+                            <span></span>
+                            <span>访达</span>
+                            <span>文件</span>
+                            <span>编辑</span>
+                            <span>显示</span>
+                            <span>前往</span>
+                            <span>窗口</span>
+                            <span>帮助</span>
+                        </div>
+                        <div id="macosTime">11月27日 周五 下午10:24</div>
+                    </div>
+                    <div class="macos-dock">
+                        <div class="macos-app-icon" style="background:linear-gradient(to bottom, #42a5f5, #1e88e5); color:white;">🧭</div>
+                        <div class="macos-app-icon" style="background:#fff;">📁</div>
+                        <div class="macos-app-icon" style="background:#34c759; color:white;">💬</div>
+                        <div class="macos-app-icon" style="background:#fff;">✉️</div>
+                        <div class="macos-app-icon" style="background:#ff9500; color:white;">🎵</div>
+                        <div class="macos-app-icon" style="background:linear-gradient(to bottom, #ff2d55, #ff3b30); color:white;">🎨</div>
+                        <div class="macos-app-icon" style="background:#555; color:white;">⚙️</div>
+                        <div class="macos-app-icon" style="background:#fff;">🗑️</div>
+                    </div>
+                </div>
+
+                <!-- iPadOS -->
+                <div class="os-view ipados-view active" id="os-ipados">
+                    <div class="ipados-widgets-grid">
+                        <!-- 时钟小组件 -->
+                        <div class="ipados-widget w-clock">
+                            <div class="w-clock-face" id="ipadClock">
+                                <div class="w-clock-hand w-clock-hour" id="hourHand"></div>
+                                <div class="w-clock-hand w-clock-min" id="minHand"></div>
+                                <div class="w-clock-hand w-clock-sec" id="secHand"></div>
+                                <div class="w-clock-center"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 备忘录 -->
+                        <div class="ipados-widget w-notes">
+                            <div class="w-notes-header">📝 备忘录</div>
+                            <div class="w-notes-title">新备忘录</div>
+                            <div class="w-notes-body">无附加文本</div>
+                            <div style="margin-top:auto; font-size:10px; color:#aaa;">11/8/26</div>
+                        </div>
+
+                        <!-- 日历 -->
+                        <div class="ipados-widget w-calendar">
+                            <div class="w-cal-header">
+                                <div class="w-cal-date">27</div>
+                                <div class="w-cal-day">十一月 周五</div>
+                            </div>
+                            <div class="w-cal-grid">
+                                <div class="w-cal-header-row">日</div><div class="w-cal-header-row">一</div><div class="w-cal-header-row">二</div><div class="w-cal-header-row">三</div><div class="w-cal-header-row">四</div><div class="w-cal-header-row">五</div><div class="w-cal-header-row">六</div>
+                                <!-- 这里由 JS 动态生成本月日期 -->
+                                <div style="color:#ccc;">29</div><div>30</div><div>31</div><div>1</div><div>2</div><div>3</div><div>4</div>
+                                <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+                                <div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div>
+                                <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+                                <div>26</div><div class="w-cal-current">27</div><div>28</div><div>29</div><div>30</div><div>1</div><div>2</div>
+                            </div>
+                            <div style="margin-top:auto; font-size:12px; color:#333; font-weight:500; border-top:1px solid #eee; padding-top:5px;">今天无日程</div>
+                        </div>
+
+                        <!-- 地图 -->
+                        <div class="ipados-widget w-map">
+                            <div class="w-map-bg"></div>
+                            <div class="w-map-pin"></div>
+                            <div class="w-map-ui">
+                                <div class="w-map-search">🔍 搜索</div>
+                                <div class="w-map-icons">
+                                    <div class="w-map-icon" style="background:#ff9500; color:white;">🍴</div>
+                                    <div class="w-map-icon" style="background:#ff9500; color:white;">☕</div>
+                                    <div class="w-map-icon" style="background:#ff9500; color:white;">🛍️</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 天气 -->
+                        <div class="ipados-widget w-weather">
+                            <div class="w-weather-loc">惠阳区 📍</div>
+                            <div class="w-weather-temp">
+                                <span>20°</span>
+                                <div class="w-weather-desc">局部多云<br>最高27° 最低16°</div>
+                            </div>
+                            <div style="font-size:12px; margin-bottom:5px;">下午11时 上午12时 上午1时 ...</div>
+                            <div class="w-weather-forecast">
+                                <div class="w-weather-day"><span>周六</span><span>☀️</span><span>16°</span><span style="color:#ffcc00;">━━</span><span>25°</span></div>
+                                <div class="w-weather-day"><span>周日</span><span>⛅</span><span>14°</span><span style="color:#ffcc00;">━━</span><span>23°</span></div>
+                                <div class="w-weather-day"><span>周一</span><span>☀️</span><span>16°</span><span style="color:#ffcc00;">━━</span><span>23°</span></div>
+                                <div class="w-weather-day"><span>周二</span><span>⛅</span><span>17°</span><span style="color:#ffcc00;">━━</span><span>26°</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App 图标 -->
+                    <div class="ipados-apps">
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#34c759; color:white;">📹</div>
+                            <div class="ipados-app-name">FaceTime通话</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:linear-gradient(to bottom, #42a5f5, #1e88e5); color:white;">📁</div>
+                            <div class="ipados-app-name">文件</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#fff;">📝</div>
+                            <div class="ipados-app-name">提醒事项</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#fff;">🗺️</div>
+                            <div class="ipados-app-name">地图</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#fff; color:#ff9500;">🏠</div>
+                            <div class="ipados-app-name">家庭</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#888; color:white;">📷</div>
+                            <div class="ipados-app-name">相机</div>
+                        </div>
+                        
+                        <!-- 第二行 -->
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#ff9500; color:white;">📚</div>
+                            <div class="ipados-app-name">图书</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#000; color:white;">📺</div>
+                            <div class="ipados-app-name">视频</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#888; color:white;">⚙️</div>
+                            <div class="ipados-app-name">设置</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#007aff; color:white; border-radius:14px;">A</div>
+                            <div class="ipados-app-name">App Store</div>
+                            <div class="badge" id="appstoreBadge" style="display:none;">16</div>
+                        </div>
+                        <div class="ipados-app">
+                            <div class="ipados-app-icon" style="background:#af52de; color:white;">🎙️</div>
+                            <div class="ipados-app-name">播客</div>
+                        </div>
+                    </div>
+
+                    <!-- Dock 栏 -->
+                    <div class="ipados-dock">
+                        <div class="ipados-app-icon" style="background:#34c759; color:white;">💬</div>
+                        <div class="ipados-app-icon" style="background:#fff; color:#007aff;">🧭</div>
+                        <div class="ipados-app-icon" style="background:#ff2d55; color:white;">🎵</div>
+                        <div class="ipados-app-icon" style="background:#007aff; color:white;">✉️</div>
+                        <div class="ipados-app-icon dock-cal-icon" style="background:#fff;">
+                            <div class="red-top">周五</div>
+                            <div class="num">27</div>
+                        </div>
+                        <div class="ipados-app-icon" style="background:#fff; color:#ff9500;">🌸</div>
+                        <div class="ipados-app-icon" style="background:#fff; color:#f4c23e;">📒</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <div class="title-wrapper">
             <h1 id="mainTitle" data-i18n="welcome">欢迎来到<br>一架国泰航空A330官方网站</h1>
@@ -1007,7 +1219,7 @@
                 setTimeout(() => ripple.remove(), 600);
             }
             function bindRipples() {
-                document.querySelectorAll('.btn, .download-item, .download-btn-action, .nav-btn, .menu-item, .settings-nav-item, .calc-key, .dial-key, .dial-action, .wallpaper-btn, .game-close-btn, .mobile-btn, .dropdown-content a, .dropdown-content button').forEach(el => {
+                document.querySelectorAll('.btn, .download-item, .download-btn-action, .nav-btn, .menu-item, .settings-nav-item, .calc-key, .dial-key, .dial-action, .wallpaper-btn, .game-close-btn, .mobile-btn, .dropdown-content a, .dropdown-content button, .vm-tabs button, .vm-close-btn').forEach(el => {
                     if (el.dataset.rippleBound === 'true') return;
                     el.dataset.rippleBound = 'true';
                     el.addEventListener('mousedown', createRipple);
@@ -1219,7 +1431,6 @@
                 return `rgba(${r}, ${g}, ${b}, ${alpha})`;
             }
 
-            /* ---------- 视图模式：真正实现"自动" ---------- */
             function resolveViewMode() {
                 if (viewMode !== 'auto') return viewMode;
                 const w = window.innerWidth;
@@ -1338,7 +1549,6 @@
                 sw.addEventListener('click', () => updateSetting('rtlMode', rtlEnabled ? 'disabled' : 'enabled'));
             });
 
-            /* ---------- 自动模式下窗口尺寸变化时重新解析视图 ---------- */
             let resizeTimer = null;
             window.addEventListener('resize', () => {
                 if (viewMode !== 'auto') return;
@@ -1379,6 +1589,90 @@
             $('calcOverlay').addEventListener('click', e => { if(e.target === $('calcOverlay')) $('calcOverlay').classList.remove('visible'); });
             $('dialClose').addEventListener('click', () => $('dialpadOverlay').classList.remove('visible'));
             $('dialpadOverlay').addEventListener('click', e => { if(e.target === $('dialpadOverlay')) $('dialpadOverlay').classList.remove('visible'); });
+
+            /* ---------- 虚拟机逻辑 ---------- */
+            const vmOverlay = $('vmOverlay');
+            const vmTabs = $('vmTabs');
+            const vmViews = document.querySelectorAll('.os-view');
+
+            function openVM() {
+                toggleMenu(false);
+                vmOverlay.classList.add('visible');
+                updateVMSystem('ipados'); // 默认打开 iPadOS
+                startVMClocks();
+            }
+            function closeVM() {
+                vmOverlay.classList.remove('visible');
+                stopVMClocks();
+            }
+            
+            $('vmTriggerDesktop').addEventListener('click', openVM);
+            $('vmTriggerMobile').addEventListener('click', openVM);
+            $('vmCloseBtn').addEventListener('click', closeVM);
+            vmOverlay.addEventListener('click', e => { if(e.target === vmOverlay) closeVM(); });
+
+            vmTabs.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const os = e.target.getAttribute('data-os');
+                    updateVMSystem(os);
+                }
+            });
+
+            function updateVMSystem(os) {
+                vmTabs.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+                vmTabs.querySelector(`button[data-os="${os}"]`).classList.add('active');
+                vmViews.forEach(view => view.classList.remove('active'));
+                $(`os-${os}`).classList.add('active');
+            }
+
+            /* 时钟更新 */
+            let vmClockInterval = null;
+            function startVMClocks() {
+                if (vmClockInterval) return;
+                function tick() {
+                    const now = new Date();
+                    
+                    // 更新 iPad 指针
+                    const sec = now.getSeconds();
+                    const min = now.getMinutes();
+                    const hr = now.getHours();
+                    
+                    const secDeg = sec * 6;
+                    const minDeg = min * 6 + sec * 0.1;
+                    const hrDeg = (hr % 12) * 30 + min * 0.5;
+
+                    if ($('secHand')) $('secHand').style.transform = `translateX(-50%) rotate(${secDeg}deg)`;
+                    if ($('minHand')) $('minHand').style.transform = `translateX(-50%) rotate(${minDeg}deg)`;
+                    if ($('hourHand')) $('hourHand').style.transform = `translateX(-50%) rotate(${hrDeg}deg)`;
+
+                    // 更新 Win10 时间
+                    if ($('win10Time')) {
+                        const mm = String(now.getMinutes()).padStart(2, '0');
+                        const hh = String(now.getHours()).padStart(2, '0');
+                        const dateStr = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
+                        $('win10Time').innerHTML = `${hh}:${mm}<br>${dateStr}`;
+                    }
+
+                    // 更新 macOS 时间
+                    if ($('macosTime')) {
+                        const mm = String(now.getMinutes()).padStart(2, '0');
+                        const hh = String(now.getHours()).padStart(2, '0');
+                        const month = now.getMonth() + 1;
+                        const date = now.getDate();
+                        const weeks = ['周日','周一','周二','周三','周四','周五','周六'];
+                        $('macosTime').textContent = `${month}月${date}日 ${weeks[now.getDay()]} ${hh}:${mm}`;
+                    }
+                }
+                tick();
+                vmClockInterval = setInterval(tick, 1000);
+            }
+            function stopVMClocks() {
+                if (vmClockInterval) {
+                    clearInterval(vmClockInterval);
+                    vmClockInterval = null;
+                }
+            }
+            /* -------------------------------------- */
 
             const versionArea = $('versionArea');
             const easterEggOverlay = $('easterEggOverlay');
@@ -1542,7 +1836,6 @@
                 }
             }
 
-            /* 修复：支持任意矩形矩阵的顺时针 90° 旋转 */
             function rotate(matrix) {
                 const rows = matrix.length;
                 const cols = matrix[0].length;
@@ -1592,7 +1885,6 @@
                 }
             }
 
-            /* 修复：先清行 → 生成新方块 → 再判断 Game Over，避免卡死 */
             function resetPiece() {
                 let rowCount = 1;
                 for (let y = ROWS - 1; y >= 0; y--) {
@@ -1605,7 +1897,7 @@
                         board.unshift(new Array(COLS).fill(0));
                         tetrisScore += 100 * rowCount;
                         rowCount *= 2;
-                        y++; // 重新检查当前行
+                        y++; 
                     }
                 }
                 $('tetrisScore').textContent = tetrisScore;
@@ -1613,11 +1905,10 @@
                 newPiece();
 
                 if (collide()) {
-                    // Game Over
                     createBoard();
                     tetrisScore = 0;
                     $('tetrisScore').textContent = 0;
-                    newPiece(); // 重置后再生成一次，防止卡死
+                    newPiece(); 
                 }
             }
 
@@ -1714,15 +2005,9 @@
             const mcCtx = mcCanvas.getContext('2d');
             const MC_COLS = 16, MC_ROWS = 16, MC_BLOCK = 20;
             let mcWorld = [];
-            const BLOCK_TYPES = {
-                0: null,
-                1: '#5c4033',
-                2: '#228B22',
-                3: '#808080',
-                4: '#00bfff'
-            };
+            const BLOCK_TYPES = { 0: null, 1: '#5c4033', 2: '#228B22', 3: '#808080', 4: '#00bfff' };
             let currentBlock = 2;
-            let mcPlaceMode = false; // false = 挖掘，true = 放置
+            let mcPlaceMode = false;
 
             const mcModeBtn = $('mcModeBtn');
             mcModeBtn.addEventListener('click', () => {
@@ -1735,13 +2020,9 @@
                 for (let y = 0; y < MC_ROWS; y++) {
                     mcWorld[y] = [];
                     for (let x = 0; x < MC_COLS; x++) {
-                        if (y > 10) {
-                            mcWorld[y][x] = Math.random() > 0.2 ? 3 : 1;
-                        } else if (y === 10) {
-                            mcWorld[y][x] = 2;
-                        } else {
-                            mcWorld[y][x] = 0;
-                        }
+                        if (y > 10) mcWorld[y][x] = Math.random() > 0.2 ? 3 : 1;
+                        else if (y === 10) mcWorld[y][x] = 2;
+                        else mcWorld[y][x] = 0;
                     }
                 }
             }
@@ -1754,7 +2035,6 @@
                         if (type !== 0) {
                             mcCtx.fillStyle = BLOCK_TYPES[type];
                             mcCtx.fillRect(x * MC_BLOCK, y * MC_BLOCK, MC_BLOCK, MC_BLOCK);
-
                             mcCtx.fillStyle = 'rgba(255,255,255,0.1)';
                             mcCtx.fillRect(x * MC_BLOCK, y * MC_BLOCK, MC_BLOCK, 2);
                             mcCtx.fillStyle = 'rgba(0,0,0,0.2)';
@@ -1790,7 +2070,6 @@
                 const y = Math.floor((clientY - rect.top) * scaleY / MC_BLOCK);
 
                 if (x >= 0 && x < MC_COLS && y >= 0 && y < MC_ROWS) {
-                    // 桌面端右键 / 显式"放置模式" → 放置；否则挖掘
                     const shouldPlace = mcPlaceMode || e.button === 2;
                     if (shouldPlace) {
                         mcWorld[y][x] = currentBlock;
